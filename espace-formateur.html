@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace formateur — ENPPC</title>
+<style>
+:root{--ink:#101b2d;--muted:#5a6678;--line:#dfe3ea;--paper:#f6f4ef;--card:#fff;--navy:#132a4a;--gold:#a8812c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:34px 20px 30px;border-bottom:4px solid var(--gold)}
+.inner{max-width:820px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9b47a;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:600}
+header p{margin:0;color:#c3cddd;font-size:15px}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+a.card{display:block;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+a.card:hover{border-color:var(--navy);box-shadow:0 8px 28px rgba(16,27,45,.08)}
+a.card .tag{display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+a.card h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;margin:0 0 8px;font-weight:600}
+a.card p{margin:0;color:var(--muted);font-size:14px}
+a.card .go{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--navy)}
+.gate-wrap{max-width:440px;margin:26px auto 0}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 40px rgba(16,27,45,.08)}
+.gate-card h1{font-size:23px;margin:6px 0 4px}
+.gate-card .sub{margin:0 0 20px;color:var(--muted);font-size:14px}
+.gate-card label{display:block;font-size:13px;font-weight:600;color:#33405a;margin:0 0 14px}
+.gate-card input{display:block;width:100%;margin-top:6px;padding:11px 12px;font-size:15px;font-family:inherit;border:1px solid #c3cbd8;border-radius:8px;background:#fff}
+.gate-card input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+button{width:100%;padding:12px 16px;font-size:15px;font-weight:600;font-family:inherit;color:#fff;background:var(--navy);border:0;border-radius:9px;cursor:pointer}
+button:hover{background:#1c3a63}
+.err{color:#b3261e;font-size:13.5px;margin:0 0 12px;min-height:18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:26px 0 0;font-size:14px;color:var(--muted)}
+.note strong{color:var(--ink)}
+.steps{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+.steps li{margin:0 0 8px}
+.lockbtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 15px;border:1px solid #c9b47a;border-radius:999px;color:#f4ecd8;font-size:13.5px;text-decoration:none;font-weight:600}
+.lockbtn:hover{background:rgba(201,180,122,.14)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:var(--muted)}
+.hidden{display:none !important}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner top">
+    <div>
+      <p class="kicker">Formation interne · ENPPC</p>
+      <h1>Espace formateur</h1>
+      <p>Liste des quiz publiés et publication d'un nouveau quiz.</p>
+    </div>
+    <a class="lockbtn" href="index.html">← Retour à l'accueil</a>
+  </div>
+</header>
+<main>
+
+<section id="gate" class="gate-wrap">
+  <div class="gate-card">
+    <p class="kicker">Accès réservé</p>
+    <h1>Espace formateur</h1>
+    <p class="sub">Même identifiant que pour les quiz.</p>
+    <form id="gateForm" novalidate>
+      <label>Utilisateur<input id="code" name="code" autocomplete="username" placeholder="Agent" required></label>
+      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="Mot de passe" required></label>
+      <p class="err" id="gateErr" role="alert"></p>
+      <button type="submit">Entrer</button>
+    </form>
+  </div>
+</section>
+
+<section id="panel" class="hidden">
+  <h2>Quiz disponibles</h2>
+  <div class="grid" id="quizGrid"></div>
+
+  <div class="note">
+    <strong>Publier un nouveau quiz</strong>
+    <ol class="steps">
+      <li>Déposez le PDF du cours dans le dossier Google Drive <strong>« Quiz ENPPC »</strong>.</li>
+      <li>Je le repère automatiquement, je rédige 20 questions ancrées dans le texte (QCM à 4 choix, une seule réponse exacte, fondement cité).</li>
+      <li>Le quiz est publié ici et sur la page d'accueil dès que la vérification est passée, sans autre manipulation de votre part.</li>
+    </ol>
+  </div>
+
+  <p class="note" id="status">Aucune publication en attente.</p>
+</section>
+
+</main>
+<footer>Support de formation interne. Accès formateur réservé — les quiz sont publics uniquement derrière l'identifiant commun.</footer>
+
+<script>
+(function(){
+  var ACCESS = { code: "Agent", password: "Loup2026" };
+  var FALLBACK = [{"tag":"Procédure pénale","title":"Enquête, garde à vue et instruction","desc":"Police judiciaire, perquisitions, garde à vue, contrôle d'identité, détention provisoire et nullités.","href":"quiz-20-questions-code-procedure-penale-guinee.html","added":"2026-12-06"},{"tag":"Droit pénal","title":"Principes, responsabilité et infractions","desc":"Légalité, application de la loi, tentative, complicité, peines, vol et outrage.","href":"quiz-20-questions-code-penal-guinee.html","added":"2026-12-08"}];
+
+  var gate = document.getElementById('gate');
+  var panel = document.getElementById('panel');
+  var form = document.getElementById('gateForm');
+  var err = document.getElementById('gateErr');
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function render(list){
+    var grid = document.getElementById('quizGrid');
+    if(!list || !list.length){ grid.innerHTML = '<div class="card"><p>Aucun quiz publié pour le moment.</p></div>'; return; }
+    grid.innerHTML = list.map(function(q){
+      return '<a class="card" href="' + esc(q.href) + '">' +
+        '<span class="tag">' + esc(q.tag) + '</span>' +
+        '<h3>' + esc(q.title) + '</h3>' +
+        '<p>' + esc(q.desc) + '</p>' +
+        '<span class="go">Ouvrir le quiz →</span>' +
+        '<p style="margin-top:10px;font-size:12px">Publié le ' + esc(q.added || '') + '</p>' +
+      '</a>';
+    }).join('');
+  }
+
+  function load(){
+    render(FALLBACK);
+    fetch('quizzes.json', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(list){ if(Array.isArray(list) && list.length) render(list); })
+      .catch(function(){});
+  }
+
+  function unlock(){
+    gate.classList.add('hidden');
+    panel.classList.remove('hidden');
+    load();
+  }
+
+  if(sessionStorage.getItem('enppc_formateur') === '1'){ unlock(); }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    err.textContent = '';
+    var code = document.getElementById('code').value.trim().toUpperCase();
+    var pass = document.getElementById('pass').value.trim().toUpperCase();
+    if(code !== ACCESS.code.toUpperCase() || pass !== ACCESS.password.toUpperCase()){
+      err.textContent = 'Utilisateur ou mot de passe incorrect.';
+      return;
+    }
+    sessionStorage.setItem('enppc_formateur', '1');
+    unlock();
+  });
+})();
+</script>
+</body>
+</html>
