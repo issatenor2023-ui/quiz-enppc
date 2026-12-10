@@ -42,7 +42,32 @@ button:hover{background:#1c3a63}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:var(--muted)}
 .hidden{display:none !important}
-@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:24px}}
+.filebtn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;background:var(--navy);color:#fff;border-radius:9px;font-weight:600;cursor:pointer;font-size:15px}
+.filebtn:hover{background:#1c3a63}
+.filebtn input{display:none}
+.filebtn.busy{opacity:.55;pointer-events:none}
+.progress{font-size:14px;color:var(--muted);margin:14px 0 0;min-height:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.btn{width:auto;padding:11px 16px;font-size:14.5px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.gold{background:var(--gold)}
+.btn.danger{background:#fff;color:#b3261e;border:1px solid #e7c6c2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.two label{font-size:13px;font-weight:600;color:#33405a}
+.two input{width:100%;margin-top:6px;padding:10px 11px;border:1px solid #c3cbd8;border-radius:8px;font-family:inherit;font-size:14.5px;background:#fff}
+.qprev{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.qprev .qn{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.qprev p{margin:6px 0 8px;font-size:14.5px}
+.qprev ol{margin:0;padding-left:20px;font-size:14px;color:#33405a}
+.qprev li{margin:2px 0}
+.qprev li.ok{color:#0f6b3a;font-weight:700}
+.libitem{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.libitem:first-child{border-top:0}
+.libitem .t{font-size:14.5px;font-weight:600}
+.libitem .m{font-size:12.5px;color:var(--muted)}
+.libitem .b{display:flex;gap:8px;flex-wrap:wrap}
+.libitem .b button{padding:8px 12px;font-size:13px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:24px}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -51,7 +76,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
     <div>
       <p class="kicker">Formation interne · ENPPC</p>
       <h1>Espace formateur</h1>
-      <p>Liste des quiz publiés et publication d'un nouveau quiz.</p>
+      <p>Créer un quiz à partir d'un PDF et gérer les quiz publiés.</p>
     </div>
     <a class="lockbtn" href="index.html">← Retour à l'accueil</a>
   </div>
@@ -77,21 +102,55 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
   <div style="display:flex;justify-content:flex-end;margin:0 0 10px">
     <button type="button" id="logoutBtn" style="width:auto;padding:9px 16px;background:#fff;color:#132a4a;border:1px solid #dfe3ea">Quitter l'espace formateur</button>
   </div>
-  <h2>Quiz publiés</h2>
+
+  <h2>Créer un quiz à partir d'un PDF</h2>
+  <div class="card">
+    <p style="margin:0;font-size:14.5px">Choisissez le PDF du cours : l'application lit le texte, choisit les notions clés et rédige les questions toute seule. Tout se passe sur cet appareil, le fichier n'est envoyé nulle part.</p>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">
+      <label class="filebtn" id="fileLabel">Importer un PDF<input type="file" id="pdfInput" accept="application/pdf,.pdf"></label>
+      <label style="font-size:13.5px;color:#33405a;font-weight:600">Nombre de questions
+        <select id="qcount" style="margin-left:8px;padding:9px 10px;border:1px solid #c3cbd8;border-radius:8px;font-family:inherit;font-size:14px;background:#fff">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+        </select>
+      </label>
+    </div>
+    <p class="progress" id="impStatus"></p>
+
+    <div id="impResult" class="hidden">
+      <div class="two">
+        <label>Thème du quiz<input id="metaTag" placeholder="Droit pénal"></label>
+        <label>Titre du quiz<input id="metaTitle" placeholder="Titre du quiz"></label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="playBtn" type="button">Lancer le quiz</button>
+        <button class="btn gold" id="dlBtn" type="button">Télécharger le quiz (.html)</button>
+        <button class="btn ghost" id="regenBtn" type="button">Regénérer</button>
+      </div>
+      <p class="progress" id="impHint"></p>
+      <div id="preview" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:32px">Quiz produits sur cet appareil</h2>
+  <div class="card" id="localBox"><p style="margin:0;color:#5a6678;font-size:14px">Aucun quiz créé pour l'instant.</p></div>
+
+  <h2 style="margin-top:32px">Quiz publiés</h2>
   <div class="grid" id="quizGrid"></div>
 
   <div class="note">
-    <strong>Publier un nouveau quiz</strong>
+    <strong>Publier un quiz en ligne pour les stagiaires</strong>
     <ol class="steps">
-      <li>Déposez le PDF du cours dans le dossier Google Drive <strong>« Quiz ENPPC »</strong>.</li>
-      <li>Je le repère automatiquement, je rédige 20 questions ancrées dans le texte (QCM à 4 choix, une seule réponse exacte, fondement cité).</li>
-      <li>Le quiz est publié ici et sur la page d'accueil dès que la vérification est passée, sans autre manipulation de votre part.</li>
+      <li>Créez le quiz avec le bouton « Importer un PDF » ci-dessus.</li>
+      <li>« Télécharger le quiz (.html) » produit un fichier autonome, qui fonctionne hors ligne : envoyez-le par WhatsApp ou par e-mail aux stagiaires.</li>
+      <li>Pour qu'il apparaisse aussi dans la liste du site, envoyez-moi le PDF ou le fichier téléchargé : je le publie et il s'affiche ici et sur la page stagiaire.</li>
     </ol>
   </div>
 
   <div class="note">
     <strong>Résultats et participants</strong>
-    <p style="margin:8px 0 0">À la fin d'un quiz, le participant dispose du bouton « Envoyer au formateur » : son nom, la date et sa note arrivent dans la boîte <strong>issayade1@gmail.com</strong>, avec la fiche PDF en pièce jointe s'il l'enregistre.</p>
+    <p style="margin:8px 0 0">À la fin d'un quiz publié, le participant dispose du bouton « Envoyer au formateur » : son nom, la date et sa note arrivent dans la boîte <strong>issayade1@gmail.com</strong>, avec la fiche PDF en pièce jointe s'il l'enregistre.</p>
     <p style="margin:8px 0 0;font-size:13px">Les visites anonymes ne sont pas enregistrées : seuls les participants qui terminent et envoient apparaissent.</p>
   </div>
 
@@ -101,11 +160,120 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
 </main>
 <footer>Support de formation interne. Accès formateur réservé — les quiz sont publics uniquement derrière l'identifiant commun.</footer>
 
+<script type="text/plain" id="playerCss">
+:root{--ink:#101b2d;--muted:#5a6678;--line:#dfe3ea;--paper:#f6f4ef;--card:#fff;--navy:#132a4a;--gold:#a8812c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:34px 20px 28px;border-bottom:4px solid var(--gold)}
+.inner{max-width:760px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9b47a;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}
+header .src{margin:0;color:#c3cddd;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:26px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+h2{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 14px}
+p{font-size:15px}
+.fld{display:block;font-size:13px;font-weight:600;color:#33405a;margin:0 0 16px}
+.fld input{display:block;width:100%;margin-top:6px;padding:11px 12px;font-size:15px;font-family:inherit;border:1px solid #c3cbd8;border-radius:8px;background:#fff}
+button{width:100%;padding:12px 16px;font-size:15px;font-weight:600;font-family:inherit;color:#fff;background:var(--navy);border:0;border-radius:9px;cursor:pointer}
+button:hover{background:#1c3a63}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.actions button{width:auto;padding:11px 18px}
+.who{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.qt{margin:0 0 10px;font-size:15px;font-weight:600}
+.qt .num{color:var(--gold)}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;padding:7px 10px;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.opt:hover{background:#f7f6f2}
+.opt input{margin:3px 0 0}
+.score .big{font-family:Georgia,"Times New Roman",serif;font-size:44px;margin:6px 0 0;color:var(--navy)}
+.score .sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.corr{border:1px solid var(--line);border-left:5px solid #0f6b3a;border-radius:10px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.corr.wrong{border-left-color:#b3261e}
+.corr .ct{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0f6b3a;margin:0 0 6px}
+.corr.wrong .ct{color:#b3261e}
+.corr p{margin:0 0 8px;font-size:14.5px}
+.corr ol{margin:0;padding-left:20px;font-size:14px}
+.corr li{color:#4a566b;margin:2px 0}
+.corr li.ok{color:#0f6b3a;font-weight:700}
+.corr li.bad{color:#b3261e;text-decoration:line-through}
+@media(max-width:640px){h1{font-size:23px}.score .big{font-size:36px}}
+@media print{header{background:#fff;color:#101b2d;border-bottom:2px solid #101b2d}.kicker{color:#a8812c}header .src{color:#5a6678}button{display:none}.corr{break-inside:avoid}}
+</script>
+
+<script type="text/plain" id="playerJs">
+(function(){
+  var app=document.getElementById('app');
+  var Q=QUIZ;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function head(){
+    return '<header><div class="inner"><p class="kicker">Quiz de formation · ENPPC</p><h1>'+esc(Q.title)+'</h1>'+
+      '<p class="src">'+esc(Q.tag||'')+(Q.source?' · '+esc(Q.source):'')+' · '+Q.questions.length+' questions</p></div></header>';
+  }
+  function start(){
+    app.innerHTML=head()+'<main><div class="card"><h2>Avant de commencer</h2>'+
+      '<p>'+Q.questions.length+' questions, une seule réponse exacte par question. La note sur 20 s\'affiche à la fin, avec la correction.</p>'+
+      '<label class="fld">Votre nom<input id="who" placeholder="Nom et prénom"></label>'+
+      '<button id="go" type="button">Commencer le quiz</button></div></main>';
+    document.getElementById('go').onclick=function(){ quiz(document.getElementById('who').value.trim()); };
+  }
+  function quiz(who){
+    var h=head()+'<main><p class="who">Participant : <strong>'+esc(who||'Anonyme')+'</strong></p><form id="form">';
+    Q.questions.forEach(function(q,i){
+      h+='<div class="q"><p class="qt"><span class="num">'+(i+1)+'.</span> '+esc(q.q)+'</p><div class="opts">';
+      q.options.forEach(function(o,j){
+        h+='<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>';
+      });
+      h+='</div></div>';
+    });
+    h+='</form><div class="actions"><button id="finish" type="button">Terminer et voir ma note</button>'+
+       '<button id="quit" class="ghost" type="button">Quitter le quiz</button></div></main>';
+    app.innerHTML=h;
+    document.getElementById('finish').onclick=function(){
+      var form=document.getElementById('form'), missing=0;
+      for(var i=0;i<Q.questions.length;i++){ if(!form.querySelector('input[name="q'+i+'"]:checked')) missing++; }
+      if(missing && !confirm(missing+' question(s) sans réponse. Terminer quand même ?')) return;
+      done(who||'Anonyme',form);
+    };
+    document.getElementById('quit').onclick=function(){ if(confirm('Quitter le quiz ? Vos réponses seront perdues.')) location.reload(); };
+    window.scrollTo(0,0);
+  }
+  function done(who,form){
+    var correct=0;
+    var detail=Q.questions.map(function(q,i){
+      var sel=form.querySelector('input[name="q'+i+'"]:checked');
+      var chosen=sel?parseInt(sel.value,10):-1;
+      var ok=(chosen===q.answer);
+      if(ok)correct++;
+      var opts=q.options.map(function(o,j){
+        var cls=(j===q.answer)?'ok':(j===chosen?'bad':'');
+        return '<li class="'+cls+'">'+esc(o)+(j===q.answer?' ✓':'')+'</li>';
+      }).join('');
+      return '<div class="corr '+(ok?'good':'wrong')+'"><p class="ct">'+(ok?'✓ juste':'✗ à revoir')+' — question '+(i+1)+'</p><p>'+esc(q.q)+'</p><ol>'+opts+'</ol></div>';
+    }).join('');
+    var note=(correct/Q.questions.length*20);
+    var noteTxt=(Math.round(note*10)/10).toFixed(1).replace('.',',');
+    app.innerHTML=head()+'<main><div class="card score"><h2>Résultat</h2>'+
+      '<p class="big">'+noteTxt+' / 20</p><p class="sub">'+esc(who)+' · '+correct+' bonne(s) réponse(s) sur '+Q.questions.length+'</p>'+
+      '<div class="actions"><button id="again" type="button">Recommencer</button>'+
+      '<button id="print" class="ghost" type="button">Imprimer / Enregistrer en PDF</button></div></div>'+
+      '<h2 style="margin-top:28px">Correction</h2>'+detail+'</main>';
+    document.getElementById('again').onclick=function(){ location.reload(); };
+    document.getElementById('print').onclick=function(){ window.print(); };
+    window.scrollTo(0,0);
+  }
+  start();
+})();
+</script>
+
 <script>
 (function(){
   var ACCESS = { code: "Formateur", password: "Enppc2027" };
-  var PASS_VARIANTS = ["enppc2027", "enppc2027@", "enppc@2027", "@enppc2027", "enppc 2027", "enppc-2027", "admin2027"];
+  var PASS_VARIANTS = ["enppc2027","enppc2027@","enppc@2027","@enppc2027","enppc 2027","enppc-2027","admin2027"];
   var FALLBACK = [{"tag":"Procédure pénale","title":"Enquête, garde à vue et instruction","desc":"Police judiciaire, perquisitions, garde à vue, contrôle d'identité, détention provisoire et nullités.","href":"quiz-20-questions-code-procedure-penale-guinee.html","added":"2026-12-06"},{"tag":"Droit pénal","title":"Principes, responsabilité et infractions","desc":"Légalité, application de la loi, tentative, complicité, peines, vol et outrage.","href":"quiz-20-questions-code-penal-guinee.html","added":"2026-12-08"}];
+  var LIB_KEY = "enppc_local_quizzes";
 
   var gate = document.getElementById('gate');
   var panel = document.getElementById('panel');
@@ -113,7 +281,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
   var err = document.getElementById('gateErr');
 
   function esc(s){
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   function render(list){
@@ -143,6 +311,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
     gate.classList.add('hidden');
     panel.classList.remove('hidden');
     load();
+    renderLib();
   }
 
   if(sessionStorage.getItem('enppc_formateur') === '1'){ unlock(); }
@@ -168,6 +337,369 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 50px;font-size:12.5px;color:
     }
     sessionStorage.setItem('enppc_formateur', '1');
     unlock();
+  });
+
+  /* ---------- Bibliothèque locale ---------- */
+
+  function getLib(){
+    try{ var raw = localStorage.getItem(LIB_KEY); var a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function setLib(a){
+    try{ localStorage.setItem(LIB_KEY, JSON.stringify(a)); }catch(e){}
+  }
+  function renderLib(){
+    var box = document.getElementById('localBox');
+    var lib = getLib();
+    if(!lib.length){ box.innerHTML = '<p style="margin:0;color:#5a6678;font-size:14px">Aucun quiz créé pour l\'instant.</p>'; return; }
+    box.innerHTML = lib.map(function(q){
+      return '<div class="libitem"><div><div class="t">' + esc(q.title) + '</div>' +
+        '<div class="m">' + esc(q.tag || '') + ' · ' + q.questions.length + ' questions · ' + esc(q.date) + '</div></div>' +
+        '<div class="b"><button type="button" data-open="' + esc(q.id) + '">Ouvrir</button>' +
+        '<button type="button" class="danger" data-del="' + esc(q.id) + '">Supprimer</button></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('[data-open]'), function(b){
+      b.onclick = function(){ var q = findLib(b.getAttribute('data-open')); if(q) openQuiz(q); };
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-del]'), function(b){
+      b.onclick = function(){
+        if(!confirm('Supprimer ce quiz de cet appareil ?')) return;
+        setLib(getLib().filter(function(x){ return x.id !== b.getAttribute('data-del'); }));
+        renderLib();
+      };
+    });
+  }
+  function findLib(id){ var a = getLib(); for(var i=0;i<a.length;i++) if(a[i].id === id) return a[i]; return null; }
+
+  function openQuiz(q){
+    var html = buildStandalone(q);
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var w = window.open(url, '_blank');
+    if(!w){ alert('Autorisez les fenêtres surgissantes pour lancer le quiz, ou téléchargez le fichier.'); }
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+
+  /* ---------- Génération ---------- */
+
+  var RE_CAP = /\b[A-ZÉÈÀÂÎÔÛÇ][a-zA-Zéèêàâîïôûùç'-]{2,}(?:\s+(?:de|du|des|la|le|les|d'|l')?\s*[A-ZÉÈÀÂÎÔÛÇ][a-zA-Zéèêàâîïôûùç'-]{2,}){0,3}(?![\wéèêàâîïôûùç'])/g;
+  var RE_NUM = /\b(?:article\s+)?\d{1,4}(?:[.,]\d+)?\s?(?:ans|mois|jours|heures|francs|GNF|%|euros)?(?![\wéèêàâîïôûùç'])/gi;
+  var RE_WORD = /\b[a-zéèêàâîïôûùç]{9,}(?![\wéèêàâîïôûùç'])/gi;
+  var STOPW = {'cependant':1,'egalement':1,'notamment':1,'particulierement':1,'conformement':1,'generalement':1,'prealablement':1,'definitivement':1,'regulierement':1,'effectivement':1,'simplement':1,'autrement':1,'ensemble':1,'plusieurs':1,'differents':1,'differentes':1,'nombreuses':1,'nombreux':1,'importante':1,'important':1,'suivantes':1,'suivants':1,'chapitre':1,'paragraphe':1};
+
+  function normalizeText(raw){
+    var t = String(raw).replace(/\u00ad/g, '').replace(/[ \t]+/g, ' ');
+    t = t.replace(/([a-zéèêàâîïôûùç])-\s*\n\s*([a-zéèêàâîïôûùç])/g, '$1$2');
+    t = t.replace(/\n+/g, ' ').replace(/\s+/g, ' ');
+    return t.trim();
+  }
+
+  function splitSentences(t){
+    var res = [], buf = '';
+    for(var i=0;i<t.length;i++){
+      var c = t[i]; buf += c;
+      if(c === '.' || c === '!' || c === '?'){
+        var j = i + 1; while(t[j] === ' ') j++;
+        var n = t[j];
+        if(n === undefined){ res.push(buf); buf = ''; }
+        else if(/[A-ZÉÈÀÂÎÔÛÇ0-9«"'(]/.test(n)){ res.push(buf); buf = ''; i = j - 1; }
+      }
+    }
+    if(buf.trim()) res.push(buf);
+    return res.map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+
+  function candidates(sentence){
+    var out = [], seen = {};
+    function push(term, type, idx){
+      term = term.trim().replace(/[.,;:]+$/, '');
+      if(term.length < 5) return;
+      var key = term.toLowerCase();
+      if(seen[key] || STOPW[key]) return;
+      if((sentence.toLowerCase().split(key).length - 1) !== 1) return;
+      if(idx < 3) return;
+      seen[key] = 1;
+      out.push({ term: term, type: type, idx: idx,
+        score: (type === 'num' ? 6 : 0) + (term.indexOf(' ') > 0 ? 4 : 0) + Math.min(6, term.length / 4) });
+    }
+    var m;
+    RE_NUM.lastIndex = 0; while((m = RE_NUM.exec(sentence))){ if(/\d/.test(m[0])) push(m[0], 'num', m.index); }
+    RE_CAP.lastIndex = 0; while((m = RE_CAP.exec(sentence))){ push(m[0], 'cap', m.index); }
+    RE_WORD.lastIndex = 0; while((m = RE_WORD.exec(sentence))){ push(m[0], 'word', m.index); }
+    out.sort(function(a,b){ return b.score - a.score; });
+    return out;
+  }
+
+  var FALLBACK_OPTS = {
+    num: ['24 heures', '72 heures', 'un mois', 'six mois', 'un an', 'trois ans', 'dix ans', '10 000 francs'],
+    word: ['la juridiction compétente', 'le ministère public', 'la prescription', 'le procureur général', "la chambre d'accusation", 'le tribunal correctionnel', "l'instruction préparatoire", 'la nullité de procédure']
+  };
+
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function simScore(a, b){
+    var s = 0;
+    var x = String(a).toLowerCase(), y = String(b).toLowerCase();
+    if(x.slice(-4) === y.slice(-4)) s += 3;
+    if(x.slice(-2) === y.slice(-2)) s += 1;
+    if(x.charAt(0) === y.charAt(0)) s += 0.5;
+    var r = x.length / y.length;
+    if(r > 0.7 && r < 1.4) s += 2;
+    return s;
+  }
+
+  function buildQuiz(rawText, meta, count){
+    var text = normalizeText(rawText);
+    var sents = splitSentences(text).filter(function(s){
+      if(s.length < 90 || s.length > 320) return false;
+      if((s.match(/\d/g) || []).length > 18) return false;
+      if(/©|www\.|http|@/.test(s)) return false;
+      if((s.match(/ /g) || []).length < 9) return false;
+      return true;
+    });
+    var pool = [], terms = [], used = {};
+    sents.forEach(function(s){
+      var c = candidates(s);
+      if(!c.length) return;
+      for(var i=0;i<c.length;i++) terms.push(c[i]);
+      var best = c[0];
+      var q = s.slice(0, best.idx) + '________' + s.slice(best.idx + best.term.length);
+      var k = q.toLowerCase().replace(/\s+/g, ' ');
+      if(used[k]) return;
+      used[k] = 1;
+      pool.push({ q: q, answer: best.term, type: best.type, sentence: s });
+    });
+    if(!pool.length) return null;
+
+    var n = Math.min(count, pool.length);
+    var picked = [];
+    for(var i=0;i<n;i++){
+      var idx = (n === 1) ? 0 : Math.round(i * (pool.length - 1) / (n - 1));
+      picked.push(pool[idx]);
+    }
+
+    var bank = { num: [], word: [] };
+    terms.forEach(function(t){
+      var k = (t.type === 'num') ? 'num' : 'word';
+      if(bank[k].indexOf(t.term) === -1) bank[k].push(t.term);
+    });
+
+    var questions = picked.map(function(p){
+      var k = (p.type === 'num') ? 'num' : 'word';
+      var poolOpts = bank[k].filter(function(t){
+        if(t.toLowerCase() === p.answer.toLowerCase()) return false;
+        if(p.sentence.toLowerCase().indexOf(t.toLowerCase()) !== -1) return false;
+        var r = t.length / p.answer.length;
+        return r > 0.45 && r < 2.2;
+      });
+      poolOpts = poolOpts.map(function(t){ return { t: t, s: simScore(t, p.answer) + Math.random() * 0.9 }; })
+        .sort(function(a,b){ return b.s - a.s; })
+        .map(function(x){ return x.t; });
+      var opts = [p.answer];
+      for(var i=0;i<poolOpts.length && opts.length<4;i++) opts.push(poolOpts[i]);
+      if(opts.length < 4){
+        var fb = shuffle(FALLBACK_OPTS[k]);
+        for(var j=0;j<fb.length && opts.length<4;j++){
+          if(opts.join('|').toLowerCase().indexOf(fb[j].toLowerCase()) === -1) opts.push(fb[j]);
+        }
+      }
+      opts = shuffle(opts);
+      return { q: p.q, options: opts, answer: opts.indexOf(p.answer), source: p.sentence };
+    });
+
+    return {
+      id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      title: meta.title || 'Quiz importé',
+      tag: meta.tag || 'Quiz',
+      source: meta.source || '',
+      date: new Date().toISOString().slice(0,10),
+      questions: questions
+    };
+  }
+
+  function buildStandalone(quiz){
+    var data = JSON.stringify({ title: quiz.title, tag: quiz.tag, source: quiz.source, questions: quiz.questions });
+    var css = document.getElementById('playerCss').textContent;
+    var js = document.getElementById('playerJs').textContent;
+    return '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>' + esc(quiz.title) + '</title>\n<style>' + css + '</style>\n</head>\n<body>\n' +
+      '<div id="app"></div>\n<script>var QUIZ=' + data + ';' + js + '<\/script>\n</body>\n</html>';
+  }
+
+  function download(filename, text){
+    var blob = new Blob([text], { type: 'text/html;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+
+  function slug(s){
+    return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60) || 'quiz';
+  }
+
+  /* ---------- Lecture du PDF ---------- */
+
+  function loadPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      s.onload = function(){
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        res(window.pdfjsLib);
+      };
+      s.onerror = function(){ rej(new Error("Le lecteur PDF n'a pas pu être chargé. Vérifiez la connexion internet puis réessayez.")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function extractText(file, onProgress){
+    return loadPdfJs().then(function(lib){
+      return file.arrayBuffer().then(function(buf){
+        return lib.getDocument({ data: new Uint8Array(buf) }).promise;
+      }).then(function(pdf){
+        var max = Math.min(pdf.numPages, 80);
+        var pages = [];
+        var chain = Promise.resolve();
+        for(var p=1;p<=max;p++){
+          (function(p){
+            chain = chain.then(function(){
+              return pdf.getPage(p).then(function(page){
+                return page.getTextContent().then(function(tc){
+                  var lines = [], cur = null;
+                  tc.items.forEach(function(it){
+                    if(!it.str) return;
+                    var y = Math.round(it.transform[5]);
+                    if(!cur || Math.abs(y - cur.y) > 3){
+                      if(cur && cur.txt.trim()) lines.push(cur.txt);
+                      cur = { y: y, txt: it.str };
+                    } else {
+                      cur.txt += (/\s$/.test(cur.txt) || /^\s/.test(it.str) ? '' : ' ') + it.str;
+                    }
+                  });
+                  if(cur && cur.txt.trim()) lines.push(cur.txt);
+                  pages.push(lines.join('\n'));
+                  if(onProgress) onProgress(p, max);
+                });
+              });
+            });
+          })(p);
+        }
+        return chain.then(function(){ return pages.join('\n'); });
+      });
+    });
+  }
+
+  /* ---------- Interface d'import ---------- */
+
+  var current = null;
+  var lastText = null;
+  var statusEl = document.getElementById('impStatus');
+  var resultEl = document.getElementById('impResult');
+  var previewEl = document.getElementById('preview');
+  var fileLabel = document.getElementById('fileLabel');
+
+  function setStatus(msg){ statusEl.textContent = msg || ''; }
+
+  function renderPreview(quiz){
+    resultEl.classList.remove('hidden');
+    document.getElementById('metaTag').value = quiz.tag;
+    document.getElementById('metaTitle').value = quiz.title;
+    previewEl.innerHTML = quiz.questions.map(function(q,i){
+      return '<div class="qprev"><span class="qn">Question ' + (i+1) + '</span><p>' + esc(q.q) + '</p><ol>' +
+        q.options.map(function(o,j){ return '<li class="' + (j === q.answer ? 'ok' : '') + '">' + esc(o) + '</li>'; }).join('') +
+        '</ol></div>';
+    }).join('');
+  }
+
+  function generate(){
+    if(!lastText) return;
+    var count = parseInt(document.getElementById('qcount').value, 10) || 20;
+    var meta = {
+      title: (document.getElementById('metaTitle').value || '').trim() || currentSourceName,
+      tag: (document.getElementById('metaTag').value || '').trim() || 'Quiz importé',
+      source: currentSourceName
+    };
+    var quiz = buildQuiz(lastText, meta, count);
+    if(!quiz){
+      setStatus("Ce PDF ne contient pas assez de texte exploitable (document scanné ou trop court). Envoyez-le moi et je le traiterai autrement.");
+      return;
+    }
+    quiz.title = meta.title;
+    quiz.tag = meta.tag;
+    current = quiz;
+    renderPreview(quiz);
+    setStatus(quiz.questions.length + ' questions générées à partir de « ' + currentSourceName + ' ». Vérifiez-les avant de diffuser.');
+    document.getElementById('impHint').textContent = 'Le fichier téléchargé fonctionne hors ligne, sans internet : envoyez-le tel quel aux stagiaires.';
+  }
+
+  var currentSourceName = '';
+
+  document.getElementById('pdfInput').addEventListener('change', function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if(!file) return;
+    if(!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf'){
+      setStatus('Choisissez un fichier PDF.');
+      return;
+    }
+    currentSourceName = file.name.replace(/\.pdf$/i, '');
+    fileLabel.classList.add('busy');
+    resultEl.classList.add('hidden');
+    setStatus('Lecture du PDF…');
+    extractText(file, function(p, max){ setStatus('Lecture du PDF… page ' + p + ' sur ' + max); })
+      .then(function(text){
+        lastText = text;
+        if(!text || text.replace(/\s/g,'').length < 800){
+          setStatus("Aucun texte détecté dans ce PDF : c'est probablement un scan. Envoyez-le moi, je le traiterai par reconnaissance de caractères.");
+          return;
+        }
+        var d = new Date();
+        generate();
+        var tagEl = document.getElementById('metaTag');
+        if(!tagEl.value) tagEl.value = 'Quiz importé';
+        var titleEl = document.getElementById('metaTitle');
+        if(!titleEl.value) titleEl.value = currentSourceName;
+      })
+      .catch(function(e){
+        setStatus(e && e.message ? e.message : 'La lecture du PDF a échoué.');
+      })
+      .then(function(){ fileLabel.classList.remove('busy'); });
+  });
+
+  document.getElementById('regenBtn').addEventListener('click', function(){
+    if(!lastText){ return; }
+    generate();
+  });
+
+  document.getElementById('playBtn').addEventListener('click', function(){
+    if(!current) return;
+    openQuiz(current);
+  });
+
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    if(!current) return;
+    var lib = getLib().filter(function(x){ return x.id !== current.id; });
+    lib.unshift(current);
+    setLib(lib.slice(0, 30));
+    renderLib();
+    download('quiz-' + slug(current.title) + '.html', buildStandalone(current));
+    setStatus('Quiz enregistré sur cet appareil et téléchargé. Il apparaît dans « Quiz produits sur cet appareil ».');
+  });
+
+  ['metaTag','metaTitle'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', function(){
+      if(!current) return;
+      current.tag = document.getElementById('metaTag').value.trim() || 'Quiz importé';
+      current.title = document.getElementById('metaTitle').value.trim() || currentSourceName;
+    });
   });
 })();
 </script>
