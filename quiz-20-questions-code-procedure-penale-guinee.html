@@ -100,7 +100,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     <p class="sub">Procédure pénale guinéenne — 20 questions</p>
     <form id="gateForm" novalidate>
       <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
-      <label>Code d'accès<input id="code" name="code" inputmode="numeric" autocomplete="off" placeholder="Code fourni par le formateur" required></label>
+      <label>Utilisateur<input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
       <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="off" placeholder="Mot de passe fourni par le formateur" required></label>
       <p class="err" id="gateErr" role="alert"></p>
       <button type="submit">Entrer</button>
@@ -470,9 +470,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 
 <script>
 (function(){
-  // ==== ACCÈS : remplacez ces deux valeurs par le code et le mot de passe de votre session ====
-  // Acces par defaut : code admin — mot de passe Formation2027 (casse et espaces ignores)
-  var ACCESS = { code: "admin", password: "Formation2027" };
+  // ==== ACCÈS : identifiant et mot de passe de la session (casse et espaces ignorés) ====
+  // Par défaut : utilisateur Agent — mot de passe Loup2026
+  var ACCESS = { code: "Agent", password: "Loup2026" };
 
   var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
   var LETTERS = ["A","B","C","D"];
@@ -512,7 +512,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     var pass = document.getElementById('pass').value;
     if(name.length < 2){ gateErr.textContent = 'Indiquez votre nom et prénom.'; return; }
     if(code.trim().toUpperCase() !== ACCESS.code.toUpperCase() || pass.trim().toUpperCase() !== ACCESS.password.toUpperCase()){
-      gateErr.textContent = 'Code ou mot de passe incorrect.';
+      gateErr.textContent = 'Utilisateur ou mot de passe incorrect.';
       return;
     }
     student = name;
