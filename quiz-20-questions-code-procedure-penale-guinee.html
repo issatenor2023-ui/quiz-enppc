@@ -101,7 +101,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     <form id="gateForm" novalidate>
       <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
       <label>Utilisateur<input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
-      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Loup2026" placeholder="Loup2026" required></label>
+      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
       <p class="err" id="gateErr" role="alert"></p>
       <button type="submit">Entrer</button>
     </form>
@@ -409,6 +409,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       </div>
       <div class="actions">
         <button type="button" id="printBtn">Télécharger en PDF</button>
+        <button type="button" id="sendBtn" class="ghost">Envoyer au formateur</button>
         <button type="button" id="againBtn" class="ghost">Recommencer</button>
       </div>
       <p class="print-hint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
@@ -472,13 +473,14 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 (function(){
   // ==== ACCÈS : identifiant et mot de passe de la session (casse et espaces ignorés) ====
   // Par défaut : utilisateur Agent — mot de passe Loup2026
-  var ACCESS = { code: "Agent", password: "Loup2026" };
+  var ACCESS = { code: "Agent", password: "Penal2026" };
 
   var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
   var LETTERS = ["A","B","C","D"];
   var TOTAL = ANSWERS.length;
   var REFS = ["Articles 13 et 23","Article 10","Article 65","Article 66","Article 67","Article 68","Article 69","Article 69","Article 70","Article 83","Article 85","Article 87, II","Article 87, II","Article 88","Article 90","Article 136","Articles 137 et 138","Article 235","Article 236","Article 279"];
   var student = "";
+  var lastScore = 0, lastWhen = "", lastAppr = "";
   var done = false;
 
   var gate = document.getElementById('gate');
@@ -543,6 +545,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     var appr = pct >= 90 ? 'TRÈS BIEN' : pct >= 75 ? 'BIEN' : pct >= 60 ? 'ASSEZ BIEN' : pct >= 50 ? 'PASSABLE' : 'INSUFFISANT';
     var when = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
+    lastScore = score; lastWhen = when; lastAppr = appr;
     document.getElementById('rName').textContent = student;
     document.getElementById('rDate').textContent = when;
     document.getElementById('rNote').textContent = score + ' / ' + TOTAL;
@@ -560,6 +563,13 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 
   document.getElementById('printBtn').addEventListener('click', function(){
     window.print();
+  });
+
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    var sujet = 'Résultat quiz — ' + "Procédure pénale — Enquête, garde à vue et instruction" + ' — ' + student;
+    var corps = 'Quiz : ' + "Procédure pénale — Enquête, garde à vue et instruction" + '\nParticipant : ' + student + '\nDate : ' + lastWhen +
+      '\nNote : ' + lastScore + ' / ' + TOTAL + ' (' + lastAppr + ')';
+    window.location.href = 'mailto:issayade1@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
   });
 
   document.getElementById('againBtn').addEventListener('click', function(){
