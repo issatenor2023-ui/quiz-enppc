@@ -99,7 +99,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     <form id="gateForm" novalidate>
       <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
       <label>Utilisateur<input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
-      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Loup2026" placeholder="Loup2026" required></label>
+      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
       <p class="err" id="gateErr" role="alert"></p>
       <button type="submit">Entrer</button>
     </form>
@@ -407,6 +407,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       </div>
       <div class="actions">
         <button type="button" id="printBtn">Télécharger en PDF</button>
+        <button type="button" id="sendBtn" class="ghost">Envoyer au formateur</button>
         <button type="button" id="againBtn" class="ghost">Recommencer</button>
       </div>
       <p class="print-hint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
@@ -469,12 +470,13 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 <script>
 (function(){
   // Par défaut : utilisateur Agent — mot de passe Loup2026
-  var ACCESS = { code: "Agent", password: "Loup2026" };
+  var ACCESS = { code: "Agent", password: "Penal2026" };
   var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
   var LETTERS = ["A","B","C","D"];
   var TOTAL = ANSWERS.length;
   var REFS = ["Article 3","Article 5","Article 6","Article 9","Article 14","Article 15","Article 16","Article 18","Article 18","Article 19","Article 21","Article 22","Article 24","Articles 27 et 28","Article 31","Article 33","Article 373","Article 373","Article 374","Article 658"];
   var student = "";
+  var lastScore = 0, lastWhen = "", lastAppr = "";
   var done = false;
 
   var gate = document.getElementById('gate');
@@ -534,6 +536,7 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     var pct = Math.round(score / TOTAL * 100);
     var appr = pct >= 90 ? 'TRÈS BIEN' : pct >= 75 ? 'BIEN' : pct >= 60 ? 'ASSEZ BIEN' : pct >= 50 ? 'PASSABLE' : 'INSUFFISANT';
     var when = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    lastScore = score; lastWhen = when; lastAppr = appr;
     document.getElementById('rName').textContent = student;
     document.getElementById('rDate').textContent = when;
     document.getElementById('rNote').textContent = score + ' / ' + TOTAL;
@@ -548,6 +551,13 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
   });
 
   document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    var sujet = 'Résultat quiz — ' + "Droit pénal — Principes, responsabilité et infractions" + ' — ' + student;
+    var corps = 'Quiz : ' + "Droit pénal — Principes, responsabilité et infractions" + '\nParticipant : ' + student + '\nDate : ' + lastWhen +
+      '\nNote : ' + lastScore + ' / ' + TOTAL + ' (' + lastAppr + ')';
+    window.location.href = 'mailto:issayade1@gmail.com?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps);
+  });
 
   document.getElementById('againBtn').addEventListener('click', function(){
     var inputs = quiz.querySelectorAll('input[type=radio]');
