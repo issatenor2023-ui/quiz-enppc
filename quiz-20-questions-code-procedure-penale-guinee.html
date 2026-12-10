@@ -91,21 +91,22 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 .quit{display:inline-block;margin-top:14px;padding:8px 15px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font-size:13px;text-decoration:none;font-weight:600}
 .quit:hover{background:rgba(255,255,255,.12)}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 
 <!-- ÉCRAN D'ACCÈS — code et mot de passe définis dans le script, en bas de ce fichier -->
 <section class="gate" id="gate">
   <div class="gate-card">
-    <p class="kicker">Formation interne · ENPPC</p>
-    <h1>Accès au quiz</h1>
-    <p class="sub">Procédure pénale guinéenne — 20 questions</p>
+    <p class="kicker" data-i18n="brand">Formation interne · ENPPC</p>
+    <h1 data-i18n="qz.gate.title">Accès au quiz</h1>
+    <p class="sub" data-i18n="qz.sub.proc">—</p>
     <form id="gateForm" novalidate>
-      <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
-      <label>Utilisateur<input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
-      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
+      <label><span data-i18n="qz.name">Nom et prénom</span><input id="name" name="name" autocomplete="name" data-i18n-ph="qz.nameph" placeholder="Ex. Mamadou Diallo" required></label>
+      <label><span data-i18n="qz.user">Utilisateur</span><input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
+      <label><span data-i18n="qz.pass">Mot de passe</span><input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
       <p class="err" id="gateErr" role="alert"></p>
-      <button type="submit">Entrer</button>
+      <button type="submit" data-i18n="qz.enter">Entrer</button>
     </form>
   </div>
 </section>
@@ -115,15 +116,15 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 <main id="app" hidden>
   <header>
     <div class="inner">
-      <p class="kicker">Formation interne · ENPPC</p>
-      <h1>Quiz de procédure pénale guinéenne</h1>
+      <p class="kicker" data-i18n="brand">Formation interne · ENPPC</p>
+      <h1 data-i18n="qz.title.proc">—</h1>
       <p id="who">—</p>
-      <div class="meta"><span>20 questions</span><span>QCM à 4 choix</span><span>Note sur 20</span></div>
-      <a class="quit" href="index.html">Quitter le quiz</a>
+      <div class="meta"><span data-i18n="qz.m1">20 questions</span><span data-i18n="qz.m2">QCM à 4 choix</span><span data-i18n="qz.m3">Note sur 20</span></div>
+      <a class="quit" href="index.html" data-i18n="qz.quit">Quitter le quiz</a>
     </div>
   </header>
   <div class="wrap">
-    <p class="intro">Une seule réponse exacte par question. Le résultat s'ouvre à la fin, après la vingtième question, et peut être téléchargé en PDF avec votre nom.</p>
+    <p class="intro" data-i18n="qz.intro">Une seule réponse exacte par question. Le résultat s'ouvre à la fin, après la vingtième question, et peut être téléchargé en PDF avec votre nom.</p>
     <form id="quiz">
       
       <article class="card" id="c1">
@@ -390,13 +391,13 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 
     <section class="endzone">
       <p id="progress">0 / 20 questions répondues</p>
-      <button type="button" id="seeResult" disabled>Voir mon résultat</button>
-      <p class="hint" id="hint">Répondez à toutes les questions pour accéder au résultat.</p>
+      <button type="button" id="seeResult" disabled data-i18n="qz.see">Voir mon résultat</button>
+      <p class="hint" id="hint" data-i18n="qz.hint.todo">Répondez à toutes les questions pour accéder au résultat.</p>
     </section>
 
     <section class="result" id="result" hidden>
       <div class="result-card">
-        <p class="r-kicker">Résultat du quiz</p>
+        <p class="r-kicker" data-i18n="qz.rk">Résultat du quiz</p>
         <h2 id="rName">—</h2>
         <p class="r-date" id="rDate">—</p>
         <p class="r-note" id="rNote">0 / 20</p>
@@ -404,24 +405,24 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
         <p class="r-line" id="rLine">—</p>
       </div>
       <div class="r-table-wrap">
-        <h3>Détail des réponses</h3>
+        <h3 data-i18n="qz.detail">Détail des réponses</h3>
         <table>
-          <thead><tr><th>N°</th><th>Votre réponse</th><th>Bonne réponse</th><th>Résultat</th><th>Fondement</th></tr></thead>
+          <thead><tr><th data-i18n="qz.th.n">N°</th><th data-i18n="qz.th.ans">Votre réponse</th><th data-i18n="qz.th.correct">Bonne réponse</th><th data-i18n="qz.th.res">Résultat</th><th data-i18n="qz.th.ref">Fondement</th></tr></thead>
           <tbody id="rRows"></tbody>
         </table>
       </div>
       <div class="actions">
-        <button type="button" id="printBtn">Télécharger en PDF</button>
-        <button type="button" id="sendBtn" class="ghost">Envoyer au formateur</button>
-        <button type="button" id="againBtn" class="ghost">Recommencer</button>
+        <button type="button" id="printBtn" data-i18n="qz.pdf">Télécharger en PDF</button>
+        <button type="button" id="sendBtn" class="ghost" data-i18n="qz.send">Envoyer au formateur</button>
+        <button type="button" id="againBtn" class="ghost" data-i18n="qz.again">Recommencer</button>
       </div>
-      <p class="print-hint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
+      <p class="print-hint" data-i18n="qz.printHint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
     </section>
 
     <section class="corr" id="corr" hidden>
-      <h3>Corrigé</h3>
+      <h3 data-i18n="qz.corr">Corrigé</h3>
       <table>
-        <thead><tr><th>N°</th><th>Réponse</th><th>Fondement</th></tr></thead>
+        <thead><tr><th data-i18n="qz.th.n">N°</th><th data-i18n="qz.th.answer">Réponse</th><th data-i18n="qz.th.ref">Fondement</th></tr></thead>
         <tbody>
           <tr><td>1</td><td class="c">A</td><td>Articles 13 et 23</td></tr>
           <tr><td>2</td><td class="c">B</td><td>Article 10</td></tr>
@@ -469,14 +470,33 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       </div>
     </section>
   </div>
-  <footer>Source : Loi L/2016/060/AN du 26 octobre 2016 portant Code de procédure pénale de la République de Guinée, modifiée par la loi L/2022/011/CNT du 22 septembre 2022. Support de formation interne, ne remplace pas le texte officiel.</footer>
+  <footer data-i18n="qz.footer.proc">—</footer>
 </main>
 
+<script>
+(function(){
+  var LANG = window.ENPPC_LANG || 'fr';
+  if(LANG === 'fr') return;
+  var QI = {"en":[{"n":1,"q":"Which of the following persons does not have the status of a judicial police officer?","o":["A judicial police agent","A gendarmerie officer","A police commissioner","A police officer"]},{"n":2,"q":"Under whose authority is the judicial police exercised?","o":["Under the supervision of the President of the Bar","Under the direction of the Public Prosecutor","Under the direction of the investigating judge","Under the direct authority of the Minister responsible for Security"]},{"n":3,"q":"In the case of a flagrant crime, the judicial police officer who is notified must, in particular:","o":["refer the matter to the Attorney General at the Court of Appeal;","wait for the arrival of an investigative team appointed by the ministry;","immediately inform the Public Prosecutor and proceed without delay to the scene of the crime;","await written instructions from the investigating judge before going anywhere"]},{"n":4,"q":"An unauthorized person alters the scene before the first judicial investigation operations. What penalty does that person face?","o":["A fine of 50,000 to 500,000 Guinean francs","Imprisonment for 3 months to 3 years, without a fine","No penalty, as this is merely an administrative measure","A fine of 500,000 to 1,000,000 Guinean francs"]},{"n":5,"q":"A person suspected of an offence refuses to undergo samples ordered by the judicial police officer. This refusal is punishable by:","o":["a simple fine of 100,000 Guinean francs;","1 year's imprisonment and a fine of 500,000 to 2,000,000 Guinean francs;","15 days to 3 months' imprisonment and a fine of 50,000 to 500,000 Guinean francs;","3 months to 3 years' imprisonment and a fine of 1,000,000 to 5,000,000 Guinean francs"]},{"n":6,"q":"During a search, what happens to the items seized?","o":["They are handed over to the Public Prosecutor immediately;","They are photographed and then left at the scene in the owner's custody;","The objects and documents seized are immediately inventoried and placed under seal;","They are kept at the police station without an inventory until the hearing"]},{"n":7,"q":"A search of a lawyer's office or home may be conducted only:","o":["by a judicial police officer, with the lawyer's written consent;","by a judicial police officer accompanied by two witnesses;","by a judicial police agent holding a requisition from the prosecutor;","by a magistrate and in the presence of the President of the Bar or their delegate"]},{"n":8,"q":"During a search of a lawyer's office, documents relating to an offence not mentioned in the magistrate's decision are seized. The seizure is:","o":["null and void;","valid if recorded in the official report;","valid with the President of the Bar's approval;","lawful if the prosecutor confirms it within 24 hours"]},{"n":9,"q":"Searches of the premises of a press or audiovisual communications company, or of a journalist's home in connection with their professional activity, may be conducted only:","o":["by the publisher;","by a judicial police agent acting under a requisition;","by a magistrate;","by a judicial police officer"]},{"n":10,"q":"For how long may a person be held against their will for the purposes of an investigation when there are no reasonable grounds to suspect them of an offence?","o":["for no more than twelve hours;","for no more than twenty-four hours;","for no more than two hours;","for no more than four hours"]},{"n":11,"q":"Police custody must constitute:","o":["the sole means of achieving at least one of the objectives exhaustively listed by law;","a measure applied systematically in cases of a flagrant crime or misdemeanour;","the most severe measure available to the investigator;","a measure left to the discretion of the judicial police officer"]},{"n":12,"q":"What is the maximum duration of police custody before any extension?","o":["24 hours;","48 hours;","72 hours;","96 hours"]},{"n":13,"q":"An extension of police custody may be authorized only after:","o":["an adversarial hearing before the investigating judge;","the written opinion of the President of the Bar;","a mandatory medical examination of the person;","the person's presentation to the Public Prosecutor"]},{"n":14,"q":"At all places where police custody is carried out, judicial police officers are required to keep:","o":["a police custody register, paginated and initialled by the prosecutor's office;","an unrestricted register kept by the head of the department;","a simple duty log not approved by the prosecutor's office;","a digital occurrence log not subject to the prosecutor's office's supervision"]},{"n":15,"q":"A person placed in police custody is informed of their rights:","o":["at the end of the 48 hours, before being presented to the prosecutor;","immediately, in a language they understand;","no later than the first extension;","only if they expressly request it"]},{"n":16,"q":"Apart from the individual grounds provided for by law, any person's identity may be checked:","o":["by decision of the mayor of the commune concerned;","at the sole discretion of the judicial police officer;","upon the Public Prosecutor's written requisition, in the places and for the period determined by the prosecutor;","on the verbal order of a judicial police agent"]},{"n":17,"q":"A person held for identity verification continues to refuse to establish their identity. Fingerprints, DNA samples or photographs may be taken:","o":["after authorization by the Public Prosecutor or the investigating judge, if it is the only means of establishing the person's identity;","on the sole decision of the judicial police officer;","automatically from the start of the identity check;","only with the person's prior written consent"]},{"n":18,"q":"In misdemeanour cases, pre-trial detention may be ordered only if the person charged is liable to a term of imprisonment of:","o":["at least six months;","at least one year;","at least three years;","at least five years"]},{"n":19,"q":"In misdemeanour cases, the total duration of pre-trial detention may not, in principle, exceed:","o":["eight months;","twelve months;","eighteen months;","four months"]},{"n":20,"q":"On pain of inadmissibility, the person charged must raise any grounds for nullity of acts carried out before their first appearance examination within:","o":["one year;","one month;","three months;","six months"]}],"ru":[{"n":1,"q":"Кто из перечисленных лиц не имеет статуса должностного лица судебной полиции?","o":["Агент судебной полиции","Офицер жандармерии","Комиссар полиции","Офицер полиции"]},{"n":2,"q":"Под чьим руководством осуществляется деятельность судебной полиции?","o":["Под контролем председателя коллегии адвокатов","Под руководством прокурора Республики","Под руководством следственного судьи","Под непосредственным руководством министра, отвечающего за безопасность"]},{"n":3,"q":"В случае совершения преступления с поличным уведомленное должностное лицо судебной полиции должно, в частности:","o":["Сообщить об этом генеральному прокурору при Апелляционном суде","Ожидать прибытия следственной группы, назначенной министерством","Немедленно уведомить прокурора Республики и незамедлительно прибыть на место преступления","Ожидать письменных указаний следственного судьи, прежде чем куда-либо направляться"]},{"n":4,"q":"Какое наказание грозит лицу, не имеющему соответствующих полномочий, если оно изменит обстановку на месте до проведения первых следственных действий?","o":["Штраф от 50 000 до 500 000 гвинейских франков","Лишение свободы на срок от 3 месяцев до 3 лет без штрафа","Никакого наказания, поскольку речь идет лишь о простой организационной мере","Штраф от 500 000 до 1 000 000 гвинейских франков"]},{"n":5,"q":"Лицо, подозреваемое в совершении преступления, отказывается от отбора образцов, предписанного должностным лицом судебной полиции. Это деяние наказывается:","o":["Только штраф в размере 100 000 гвинейских франков","Лишение свободы на 1 год и штраф от 500 000 до 2 000 000 гвинейских франков","Лишение свободы на срок от 15 дней до 3 месяцев и штраф от 50 000 до 500 000 гвинейских франков","Лишение свободы на срок от 3 месяцев до 3 лет и штраф от 1 000 000 до 5 000 000 гвинейских франков"]},{"n":6,"q":"Что происходит с изъятыми предметами при обыске?","o":["Они немедленно передаются прокурору Республики","Их фотографируют и оставляют на месте под охраной владельца","Изъятые предметы и документы незамедлительно вносятся в опись и опечатываются","Их хранят в полицейском комиссариате без составления описи до судебного заседания"]},{"n":7,"q":"Обыск в адвокатском кабинете или по месту жительства адвоката может проводиться только:","o":["Должностным лицом судебной полиции с письменного согласия адвоката","Должностным лицом судебной полиции в сопровождении двух свидетелей","Агентом судебной полиции на основании требования прокурора","Магистратом в присутствии председателя коллегии адвокатов или его представителя"]},{"n":8,"q":"При обыске в адвокатском кабинете изымаются документы, относящиеся к правонарушению, не указанному в постановлении магистрата. Такое изъятие:","o":["Является недействительным","Является действительным, если указан в протоколе","Является действительным после получения согласия председателя коллегии адвокатов","Является законным, если прокурор подтвердит его в течение 24 часов"]},{"n":9,"q":"Обыски в помещениях предприятия прессы или аудиовизуальной коммуникации, а также по месту жительства журналиста в связи с его профессиональной деятельностью могут проводиться только:","o":["Директором издания","Агентом судебной полиции на основании требования","Магистратом","Должностным лицом судебной полиции"]},{"n":10,"q":"В течение какого срока может удерживаться лицо, принудительно задержанное для нужд расследования, если отсутствуют разумные основания подозревать его в совершении правонарушения?","o":["Не более двенадцати часов","Не более двадцати четырех часов","Не более двух часов","Не более четырех часов"]},{"n":11,"q":"Задержание в полиции должно быть:","o":["Единственным средством достижения хотя бы одной из исчерпывающе перечисленных законом целей","Систематической мерой в случае совершения преступления или правонарушения с поличным","Наиболее строгой мерой, имеющейся в распоряжении следователя","Мерой, применяемой по свободному усмотрению должностного лица судебной полиции"]},{"n":12,"q":"Какова максимальная продолжительность задержания в полиции до его продления?","o":["24 часа","48 часов","72 часа","96 часов"]},{"n":13,"q":"Разрешение на продление задержания в полиции может быть дано только после:","o":["Проведения состязательного разбирательства у следственного судьи","Получения письменного заключения председателя коллегии адвокатов","Обязательного медицинского освидетельствования лица","Доставления лица к прокурору Республики"]},{"n":14,"q":"Во всех местах, где применяется задержание в полиции, на должностных лиц судебной полиции возложена обязанность вести:","o":["Ведения реестра задержанных в полиции, пронумерованного и заверенного визой прокуратуры","Ведения свободной формы реестра начальником подразделения","Ведения простого журнала дежурств, не заверенного прокуратурой","Ведения электронной книги учета без контроля прокуратуры"]},{"n":15,"q":"Лицо, задержанное в полиции, информируется о своих правах:","o":["По истечении 48 часов, до доставления к прокурору","Немедленно, на понятном ему языке","Не позднее момента первого продления задержания","Только по его прямому требованию"]},{"n":16,"q":"Помимо предусмотренных законом индивидуальных оснований, личность любого лица может быть проверена:","o":["По решению мэра соответствующей коммуны","Исключительно по усмотрению должностного лица судебной полиции","На основании письменного требования прокурора Республики, в местах и в течение периода, которые он определит","По устному распоряжению агента судебной полиции"]},{"n":17,"q":"Лицо, задержанное для установления личности, продолжает отказываться подтвердить ее. Дактилоскопирование, отбор генетических образцов или фотографирование допускаются:","o":["После получения разрешения прокурора Республики или следственного судьи, если это единственный способ установить личность","По простому решению должностного лица судебной полиции","Автоматически с момента начала проверки личности","Только с предварительного письменного согласия заинтересованного лица"]},{"n":18,"q":"По делам о преступлениях средней тяжести предварительное заключение может быть назначено только в случае, если обвиняемому грозит лишение свободы на срок:","o":["Не менее шести месяцев","Не менее одного года","Не менее трех лет","Не менее пяти лет"]},{"n":19,"q":"По делам о преступлениях средней тяжести общий срок предварительного заключения в принципе не может превышать:","o":["Восемь месяцев","Двенадцать месяцев","Восемнадцать месяцев","Четыре месяца"]},{"n":20,"q":"Под угрозой признания заявления недопустимым обвиняемый должен заявить о недействительности актов, совершенных до его допроса при первой явке, в течение:","o":["Один год","Один месяц","Три месяца","Шесть месяцев"]}]};
+  var arr = QI[LANG] || [];
+  var cards = document.querySelectorAll('article.card');
+  for(var i=0;i<cards.length;i++){
+    var tr = arr[i]; if(!tr) continue;
+    var h2 = cards[i].querySelector('h2'); if(h2) h2.textContent = tr.q;
+    var os = cards[i].querySelectorAll('.otext');
+    for(var j=0;j<os.length && j<tr.o.length;j++) os[j].textContent = tr.o[j];
+  }
+})();
+</script>
 <script>
 (function(){
   // ==== ACCÈS : identifiant et mot de passe de la session (casse et espaces ignorés) ====
   // Par défaut : utilisateur Agent — mot de passe Loup2026
   var ACCESS = { code: "Agent", password: "Penal2026" };
+  var LANG = window.ENPPC_LANG || 'fr';
+  var LOCALE = LANG === 'en' ? 'en-GB' : (LANG === 'ru' ? 'ru-RU' : 'fr-FR');
+  var T = window.T || function(k){ return k; };
+  function Tp(k, v){ var s = T(k); for(var x in v){ if(v.hasOwnProperty(x)) s = s.split('{' + x + '}').join(v[x]); } return s; }
 
   var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
   var LETTERS = ["A","B","C","D"];
@@ -502,11 +522,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
   }
   function refresh(){
     var n = answered();
-    progress.textContent = n + ' / ' + TOTAL + ' questions répondues';
+    progress.textContent = Tp('qz.progress', { n: n, t: TOTAL });
     seeResult.disabled = n < TOTAL || done;
-    hint.textContent = n < TOTAL
-      ? 'Répondez à toutes les questions pour accéder au résultat.'
-      : 'Vous pouvez maintenant ouvrir votre résultat.';
+    hint.textContent = n < TOTAL ? T('qz.hint.todo') : T('qz.hint.ok');
     hint.hidden = false;
   }
 
@@ -515,9 +533,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     var name = document.getElementById('name').value.trim();
     var code = document.getElementById('code').value.trim();
     var pass = document.getElementById('pass').value;
-    if(name.length < 2){ gateErr.textContent = 'Indiquez votre nom et prénom.'; return; }
+    if(name.length < 2){ gateErr.textContent = T('qz.err.name'); return; }
     if(code.trim().toUpperCase() !== ACCESS.code.toUpperCase() || pass.trim().toUpperCase() !== ACCESS.password.toUpperCase()){
-      gateErr.textContent = 'Utilisateur ou mot de passe incorrect.';
+      gateErr.textContent = T('qz.err.cred');
       return;
     }
     student = name;
@@ -541,19 +559,19 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       var ok = given === correct;
       if(ok){ score++; }
       rows += '<tr><td>' + n + '</td><td>' + given + '</td><td class="c">' + correct +
-        '</td><td class="' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Juste' : 'Faux') +
+        '</td><td class="' + (ok ? 'good' : 'bad') + '">' + (ok ? T('qz.juste') : T('qz.faux')) +
         '</td><td>' + REFS[i] + '</td></tr>';
     }
     var pct = Math.round(score / TOTAL * 100);
-    var appr = pct >= 90 ? 'TRÈS BIEN' : pct >= 75 ? 'BIEN' : pct >= 60 ? 'ASSEZ BIEN' : pct >= 50 ? 'PASSABLE' : 'INSUFFISANT';
-    var when = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    var appr = pct >= 90 ? T('qz.appr.tb') : pct >= 75 ? T('qz.appr.b') : pct >= 60 ? T('qz.appr.ab') : pct >= 50 ? T('qz.appr.p') : T('qz.appr.i');
+    var when = new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
 
     lastScore = score; lastWhen = when; lastAppr = appr;
     document.getElementById('rName').textContent = student;
     document.getElementById('rDate').textContent = when;
     document.getElementById('rNote').textContent = score + ' / ' + TOTAL;
     document.getElementById('rAppr').textContent = appr;
-    document.getElementById('rLine').textContent = score + (score > 1 ? ' bonnes réponses sur ' : ' bonne réponse sur ') + TOTAL + ' — ' + pct + ' %';
+    document.getElementById('rLine').textContent = Tp('qz.line', { c: score, t: TOTAL, p: pct });
     document.getElementById('rRows').innerHTML = rows;
 
     done = true;
