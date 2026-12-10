@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de droit pénal guinéen — ENPPC</title>
+<style>
+:root{--ink:#101b2d;--muted:#5a6678;--line:#dfe3ea;--paper:#f6f4ef;--card:#ffffff;--navy:#132a4a;--gold:#a8812c;--ok:#1c6b46;--no:#a32a2a}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 60px}
+header{background:var(--navy);color:#fff;padding:34px 20px 30px;border-bottom:4px solid var(--gold)}
+header .inner{max-width:760px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9b47a;margin:0 0 8px}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:600}
+header p{margin:0;color:#c3cddd;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:12.5px;color:#e6ecf6}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:24px 0 8px;font-size:14.5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.qhead{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+h2{font-size:16.5px;font-weight:600;margin:2px 0 0;line-height:1.45}
+.opts{margin:14px 0 0}
+.opt-input{position:absolute;opacity:0;width:1px;height:1px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;cursor:pointer;background:#fcfcfb}
+.opt:hover{border-color:#b9c2d1}
+.letter{flex:0 0 22px;height:22px;border-radius:50%;border:1px solid #b9c2d1;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--muted);background:#fff}
+.otext{font-size:14.5px}
+.opt-input:checked + .opt{border-color:var(--navy);background:#eef2f8;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt-input:checked + .opt .letter{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt-input:focus-visible + .opt{outline:2px solid var(--gold);outline-offset:2px}
+.endzone{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:24px 0 8px;text-align:center}
+.endzone p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+button{font-family:inherit;font-size:15px;font-weight:600;border-radius:9px;padding:12px 24px;border:1px solid transparent;cursor:pointer;background:var(--navy);color:#fff}
+button:hover:not(:disabled){background:#0d2039}
+button:disabled{background:#cfd6e0;color:#6b7688;cursor:not-allowed}
+button.ghost{background:#fff;color:var(--navy);border-color:#c3cbd8}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.result{margin:24px 0 8px}
+.result-card{background:var(--navy);color:#fff;border-radius:14px;padding:26px 24px;text-align:center}
+.result-card .r-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9b47a;margin:0}
+.result-card h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:10px 0 2px;font-weight:600;color:#fff}
+.r-date{margin:0;color:#c3cddd;font-size:13px}
+.r-note{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1.05;margin:14px 0 0}
+.r-appr{display:inline-block;margin:10px 0 0;padding:4px 14px;border-radius:999px;background:var(--gold);color:#1b1205;font-size:13px;font-weight:700;letter-spacing:.04em}
+.r-line{margin:12px 0 0;font-size:14px;color:#eef2f8}
+.r-table-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.r-table-wrap h3{margin:0 0 12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.c{font-weight:700;color:var(--navy)}
+td.good{color:var(--ok);font-weight:700}
+td.bad{color:var(--no);font-weight:700}
+.print-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+.actions{display:flex;gap:12px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
+.corr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.corr h3{margin:0 0 12px;font-size:16px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{cursor:pointer;font-size:14px;font-weight:600}
+details p{font-size:14px;color:#2c3849;margin:8px 0 0}
+details .ref{font-size:12.5px;color:var(--gold);font-weight:600}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 10px 40px rgba(16,27,45,.08)}
+.gate-card h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin:6px 0 4px}
+.gate-card .sub{margin:0 0 20px;color:var(--muted);font-size:14px}
+.gate-card label{display:block;font-size:13px;font-weight:600;color:#33405a;margin:0 0 14px}
+.gate-card input{display:block;width:100%;margin-top:6px;padding:11px 12px;font-size:15px;font-family:inherit;border:1px solid #c3cbd8;border-radius:8px;background:#fff}
+.gate-card input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.gate-card button{width:100%;margin-top:4px}
+.err{color:var(--no);font-size:13px;margin:0 0 12px;min-height:18px}
+.noscript{background:#fff3cd;border:1px solid #e0c078;padding:12px;border-radius:8px;font-size:14px;margin:16px}
+footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;color:var(--muted)}
+@media(max-width:560px){header h1{font-size:24px}.card{padding:16px}h2{font-size:15.5px}.r-note{font-size:44px}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000}
+  header,.intro,#quiz,.endzone,.corr,.actions,.print-hint,footer,.gate{display:none !important}
+  .wrap{padding:0;max-width:none}
+  .result-card{background:#fff;color:#000;border:1px solid #000;padding:18px}
+  .result-card h2{color:#000}
+  .r-kicker,.r-date,.r-line{color:#000}
+  .r-appr{background:#fff;border:1px solid #000;color:#000}
+  .r-table-wrap{border:1px solid #000;margin-top:14px;padding:12px;page-break-inside:avoid}
+  table{font-size:11px}
+  th,td{border-bottom:1px solid #999;padding:4px 6px}
+}
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate">
+  <div class="gate-card">
+    <p class="kicker">Formation interne · ENPPC</p>
+    <h1>Accès au quiz</h1>
+    <p class="sub">Droit pénal guinéen — 20 questions</p>
+    <form id="gateForm" novalidate>
+      <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
+      <label>Code d'accès<input id="code" name="code" autocomplete="off" placeholder="Code fourni par le formateur" required></label>
+      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="off" placeholder="Mot de passe fourni par le formateur" required></label>
+      <p class="err" id="gateErr" role="alert"></p>
+      <button type="submit">Entrer</button>
+    </form>
+  </div>
+</section>
+
+<noscript><p class="noscript">Ce quiz a besoin d'un navigateur avec JavaScript activé. Téléchargez le fichier et ouvrez-le dans Chrome, Edge ou Safari.</p></noscript>
+
+<main id="app" hidden>
+  <header>
+    <div class="inner">
+      <p class="kicker">Formation interne · ENPPC</p>
+      <h1>Quiz de droit pénal guinéen</h1>
+      <p id="who">—</p>
+      <div class="meta"><span>20 questions</span><span>QCM à 4 choix</span><span>Note sur 20</span></div>
+    </div>
+  </header>
+  <div class="wrap">
+    <p class="intro">Une seule réponse exacte par question. Le résultat s'ouvre à la fin, après la vingtième question, et peut être téléchargé en PDF avec votre nom.</p>
+    <form id="quiz">
+      
+      <article class="card" id="c1">
+        <div class="qhead"><span class="num">1</span><h2>Selon l'article 3 du Code pénal, la loi pénale est :</h2></div>
+        <div class="opts">
+          <input class="opt-input ok" type="radio" name="q1" id="q1A" value="A">
+          <label class="opt" for="q1A"><span class="letter">A</span><span class="otext">d'interprétation stricte</span></label>
+          <input class="opt-input" type="radio" name="q1" id="q1B" value="B">
+          <label class="opt" for="q1B"><span class="letter">B</span><span class="otext">d'interprétation extensive</span></label>
+          <input class="opt-input" type="radio" name="q1" id="q1C" value="C">
+          <label class="opt" for="q1C"><span class="letter">C</span><span class="otext">laissée à l'appréciation du juge</span></label>
+          <input class="opt-input" type="radio" name="q1" id="q1D" value="D">
+          <label class="opt" for="q1D"><span class="letter">D</span><span class="otext">applicable par analogie aux cas voisins</span></label>
+        </div>
+      </article>
+      <article class="card" id="c2">
+        <div class="qhead"><span class="num">2</span><h2>Quel principe énonce l'article 5 du Code pénal ?</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q2" id="q2A" value="A">
+          <label class="opt" for="q2A"><span class="letter">A</span><span class="otext">La territorialité de la loi pénale</span></label>
+          <input class="opt-input ok" type="radio" name="q2" id="q2B" value="B">
+          <label class="opt" for="q2B"><span class="letter">B</span><span class="otext">La légalité des délits et des peines</span></label>
+          <input class="opt-input" type="radio" name="q2" id="q2C" value="C">
+          <label class="opt" for="q2C"><span class="letter">C</span><span class="otext">La personnalité de la responsabilité pénale</span></label>
+          <input class="opt-input" type="radio" name="q2" id="q2D" value="D">
+          <label class="opt" for="q2D"><span class="letter">D</span><span class="otext">La non-rétroactivité de la loi pénale</span></label>
+        </div>
+      </article>
+      <article class="card" id="c3">
+        <div class="qhead"><span class="num">3</span><h2>Une loi nouvelle, moins sévère, entre en vigueur après les faits mais avant toute condamnation définitive. Elle :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q3" id="q3A" value="A">
+          <label class="opt" for="q3A"><span class="letter">A</span><span class="otext">s'applique seulement si le prévenu en fait la demande</span></label>
+          <input class="opt-input" type="radio" name="q3" id="q3B" value="B">
+          <label class="opt" for="q3B"><span class="letter">B</span><span class="otext">s'applique uniquement aux contraventions</span></label>
+          <input class="opt-input ok" type="radio" name="q3" id="q3C" value="C">
+          <label class="opt" for="q3C"><span class="letter">C</span><span class="otext">s'applique aux infractions commises avant son entrée en vigueur</span></label>
+          <input class="opt-input" type="radio" name="q3" id="q3D" value="D">
+          <label class="opt" for="q3D"><span class="letter">D</span><span class="otext">ne s'applique jamais aux faits antérieurs</span></label>
+        </div>
+      </article>
+      <article class="card" id="c4">
+        <div class="qhead"><span class="num">4</span><h2>La loi pénale guinéenne s'applique notamment :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q4" id="q4A" value="A">
+          <label class="opt" for="q4A"><span class="letter">A</span><span class="otext">aux seuls faits commis dans les bureaux de l'administration</span></label>
+          <input class="opt-input" type="radio" name="q4" id="q4B" value="B">
+          <label class="opt" for="q4B"><span class="letter">B</span><span class="otext">aux navires étrangers en haute mer, sans condition</span></label>
+          <input class="opt-input" type="radio" name="q4" id="q4C" value="C">
+          <label class="opt" for="q4C"><span class="letter">C</span><span class="otext">aux seuls faits commis sur le territoire métropolitain</span></label>
+          <input class="opt-input ok" type="radio" name="q4" id="q4D" value="D">
+          <label class="opt" for="q4D"><span class="letter">D</span><span class="otext">aux navires et aéronefs immatriculés en Guinée, quel que soit le lieu où ils se trouvent</span></label>
+        </div>
+      </article>
+      <article class="card" id="c5">
+        <div class="qhead"><span class="num">5</span><h2>Un agent exécute un acte commandé par l'autorité légitime. Sa responsabilité pénale :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q5" id="q5A" value="A">
+          <label class="opt" for="q5A"><span class="letter">A</span><span class="otext">est engagée uniquement en matière criminelle</span></label>
+          <input class="opt-input ok" type="radio" name="q5" id="q5B" value="B">
+          <label class="opt" for="q5B"><span class="letter">B</span><span class="otext">n'est pas engagée, sauf si l'acte est manifestement illégal</span></label>
+          <input class="opt-input" type="radio" name="q5" id="q5C" value="C">
+          <label class="opt" for="q5C"><span class="letter">C</span><span class="otext">est toujours engagée, l'ordre ne l'exonérant jamais</span></label>
+          <input class="opt-input" type="radio" name="q5" id="q5D" value="D">
+          <label class="opt" for="q5D"><span class="letter">D</span><span class="otext">n'est engagée que si l'ordre est écrit</span></label>
+        </div>
+      </article>
+      <article class="card" id="c6">
+        <div class="qhead"><span class="num">6</span><h2>Le délit d'imprudence ou de négligence est constitué :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q6" id="q6A" value="A">
+          <label class="opt" for="q6A"><span class="letter">A</span><span class="otext">uniquement en cas d'intention de nuire</span></label>
+          <input class="opt-input" type="radio" name="q6" id="q6B" value="B">
+          <label class="opt" for="q6B"><span class="letter">B</span><span class="otext">seulement si la victime porte plainte</span></label>
+          <input class="opt-input ok" type="radio" name="q6" id="q6C" value="C">
+          <label class="opt" for="q6C"><span class="letter">C</span><span class="otext">lorsque la loi le prévoit et que l'auteur n'a pas accompli les diligences normales</span></label>
+          <input class="opt-input" type="radio" name="q6" id="q6D" value="D">
+          <label class="opt" for="q6D"><span class="letter">D</span><span class="otext">dès qu'un dommage est causé, même sans faute</span></label>
+        </div>
+      </article>
+      <article class="card" id="c7">
+        <div class="qhead"><span class="num">7</span><h2>Les personnes morales sont pénalement responsables :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q7" id="q7A" value="A">
+          <label class="opt" for="q7A"><span class="letter">A</span><span class="otext">de toutes les infractions, y compris celles commises par l'État</span></label>
+          <input class="opt-input" type="radio" name="q7" id="q7B" value="B">
+          <label class="opt" for="q7B"><span class="letter">B</span><span class="otext">seulement des contraventions</span></label>
+          <input class="opt-input" type="radio" name="q7" id="q7C" value="C">
+          <label class="opt" for="q7C"><span class="letter">C</span><span class="otext">jamais, la responsabilité pénale étant réservée aux personnes physiques</span></label>
+          <input class="opt-input ok" type="radio" name="q7" id="q7D" value="D">
+          <label class="opt" for="q7D"><span class="letter">D</span><span class="otext">des infractions commises pour leur compte par leurs organes ou représentants, à l'exclusion de l'État</span></label>
+        </div>
+      </article>
+      <article class="card" id="c8">
+        <div class="qhead"><span class="num">8</span><h2>La tentative d'une infraction consiste en :</h2></div>
+        <div class="opts">
+          <input class="opt-input ok" type="radio" name="q8" id="q8A" value="A">
+          <label class="opt" for="q8A"><span class="letter">A</span><span class="otext">un commencement d'exécution traduisant la résolution de commettre l'infraction, même si une cause étrangère en empêche la réalisation</span></label>
+          <input class="opt-input" type="radio" name="q8" id="q8B" value="B">
+          <label class="opt" for="q8B"><span class="letter">B</span><span class="otext">la seule intention, non extériorisée, de commettre l'infraction</span></label>
+          <input class="opt-input" type="radio" name="q8" id="q8C" value="C">
+          <label class="opt" for="q8C"><span class="letter">C</span><span class="otext">des actes préparatoires sans aucun commencement d'exécution</span></label>
+          <input class="opt-input" type="radio" name="q8" id="q8D" value="D">
+          <label class="opt" for="q8D"><span class="letter">D</span><span class="otext">la consommation complète de l'infraction</span></label>
+        </div>
+      </article>
+      <article class="card" id="c9">
+        <div class="qhead"><span class="num">9</span><h2>En matière correctionnelle, la peine applicable à la tentative est :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q9" id="q9A" value="A">
+          <label class="opt" for="q9A"><span class="letter">A</span><span class="otext">identique à celle de l'infraction consommée</span></label>
+          <input class="opt-input" type="radio" name="q9" id="q9B" value="B">
+          <label class="opt" for="q9B"><span class="letter">B</span><span class="otext">portée au double</span></label>
+          <input class="opt-input ok" type="radio" name="q9" id="q9C" value="C">
+          <label class="opt" for="q9C"><span class="letter">C</span><span class="otext">abaissée d'un quart au maximum</span></label>
+          <input class="opt-input" type="radio" name="q9" id="q9D" value="D">
+          <label class="opt" for="q9D"><span class="letter">D</span><span class="otext">réduite d'un degré</span></label>
+        </div>
+      </article>
+      <article class="card" id="c10">
+        <div class="qhead"><span class="num">10</span><h2>Le complice d'un crime ou d'un délit est puni :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q10" id="q10A" value="A">
+          <label class="opt" for="q10A"><span class="letter">A</span><span class="otext">de la moitié des peines de l'auteur principal</span></label>
+          <input class="opt-input" type="radio" name="q10" id="q10B" value="B">
+          <label class="opt" for="q10B"><span class="letter">B</span><span class="otext">d'une amende seulement</span></label>
+          <input class="opt-input" type="radio" name="q10" id="q10C" value="C">
+          <label class="opt" for="q10C"><span class="letter">C</span><span class="otext">uniquement s'il est l'instigateur</span></label>
+          <input class="opt-input ok" type="radio" name="q10" id="q10D" value="D">
+          <label class="opt" for="q10D"><span class="letter">D</span><span class="otext">des mêmes peines que l'auteur principal</span></label>
+        </div>
+      </article>
+      <article class="card" id="c11">
+        <div class="qhead"><span class="num">11</span><h2>Parmi les causes suivantes, laquelle écarte la responsabilité pénale ?</h2></div>
+        <div class="opts">
+          <input class="opt-input ok" type="radio" name="q11" id="q11A" value="A">
+          <label class="opt" for="q11A"><span class="letter">A</span><span class="otext">L'état de démence du prévenu au moment de l'action</span></label>
+          <input class="opt-input" type="radio" name="q11" id="q11B" value="B">
+          <label class="opt" for="q11B"><span class="letter">B</span><span class="otext">La consommation d'alcool volontaire avant les faits</span></label>
+          <input class="opt-input" type="radio" name="q11" id="q11C" value="C">
+          <label class="opt" for="q11C"><span class="letter">C</span><span class="otext">La situation de récidive du prévenu</span></label>
+          <input class="opt-input" type="radio" name="q11" id="q11D" value="D">
+          <label class="opt" for="q11D"><span class="letter">D</span><span class="otext">L'absence de plainte de la victime</span></label>
+        </div>
+      </article>
+      <article class="card" id="c12">
+        <div class="qhead"><span class="num">12</span><h2>Est présumé agir en état de légitime défense celui qui accomplit l'acte :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q12" id="q12A" value="A">
+          <label class="opt" for="q12A"><span class="letter">A</span><span class="otext">pour empêcher une réunion publique</span></label>
+          <input class="opt-input ok" type="radio" name="q12" id="q12B" value="B">
+          <label class="opt" for="q12B"><span class="letter">B</span><span class="otext">pour repousser de nuit l'entrée par effraction, violence ou ruse dans un lieu habité</span></label>
+          <input class="opt-input" type="radio" name="q12" id="q12C" value="C">
+          <label class="opt" for="q12C"><span class="letter">C</span><span class="otext">pour protéger un bien meuble de faible valeur en plein jour</span></label>
+          <input class="opt-input" type="radio" name="q12" id="q12D" value="D">
+          <label class="opt" for="q12D"><span class="letter">D</span><span class="otext">pour répondre à une simple injure</span></label>
+        </div>
+      </article>
+      <article class="card" id="c13">
+        <div class="qhead"><span class="num">13</span><h2>Les faits commis par un mineur de moins de 13 ans :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q13" id="q13A" value="A">
+          <label class="opt" for="q13A"><span class="letter">A</span><span class="otext">sont punis comme ceux d'un majeur</span></label>
+          <input class="opt-input" type="radio" name="q13" id="q13B" value="B">
+          <label class="opt" for="q13B"><span class="letter">B</span><span class="otext">donnent lieu à une simple admonestation du procureur</span></label>
+          <input class="opt-input" type="radio" name="q13" id="q13C" value="C">
+          <label class="opt" for="q13C"><span class="letter">C</span><span class="otext">sont jugés par le tribunal correctionnel</span></label>
+          <input class="opt-input ok" type="radio" name="q13" id="q13D" value="D">
+          <label class="opt" for="q13D"><span class="letter">D</span><span class="otext">ne sont susceptibles ni de qualification ni de poursuites pénales</span></label>
+        </div>
+      </article>
+      <article class="card" id="c14">
+        <div class="qhead"><span class="num">14</span><h2>Quelles sont les peines afflictives et infamantes ?</h2></div>
+        <div class="opts">
+          <input class="opt-input ok" type="radio" name="q14" id="q14A" value="A">
+          <label class="opt" for="q14A"><span class="letter">A</span><span class="otext">La réclusion criminelle à perpétuité, la réclusion criminelle à temps et la détention criminelle</span></label>
+          <input class="opt-input" type="radio" name="q14" id="q14B" value="B">
+          <label class="opt" for="q14B"><span class="letter">B</span><span class="otext">L'emprisonnement et l'amende</span></label>
+          <input class="opt-input" type="radio" name="q14" id="q14C" value="C">
+          <label class="opt" for="q14C"><span class="letter">C</span><span class="otext">La dégradation civique et l'amende</span></label>
+          <input class="opt-input" type="radio" name="q14" id="q14D" value="D">
+          <label class="opt" for="q14D"><span class="letter">D</span><span class="otext">Le sursis et la probation</span></label>
+        </div>
+      </article>
+      <article class="card" id="c15">
+        <div class="qhead"><span class="num">15</span><h2>La réclusion criminelle à temps est prononcée pour :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q15" id="q15A" value="A">
+          <label class="opt" for="q15A"><span class="letter">A</span><span class="otext">5 ans au moins et 20 ans au plus</span></label>
+          <input class="opt-input ok" type="radio" name="q15" id="q15B" value="B">
+          <label class="opt" for="q15B"><span class="letter">B</span><span class="otext">5 ans au moins et 30 ans au plus</span></label>
+          <input class="opt-input" type="radio" name="q15" id="q15C" value="C">
+          <label class="opt" for="q15C"><span class="letter">C</span><span class="otext">1 an au moins et 10 ans au plus</span></label>
+          <input class="opt-input" type="radio" name="q15" id="q15D" value="D">
+          <label class="opt" for="q15D"><span class="letter">D</span><span class="otext">10 ans au moins et 20 ans au plus</span></label>
+        </div>
+      </article>
+      <article class="card" id="c16">
+        <div class="qhead"><span class="num">16</span><h2>Quelles sont les peines correctionnelles ?</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q16" id="q16A" value="A">
+          <label class="opt" for="q16A"><span class="letter">A</span><span class="otext">La dégradation civique et le travail d'intérêt général</span></label>
+          <input class="opt-input" type="radio" name="q16" id="q16B" value="B">
+          <label class="opt" for="q16B"><span class="letter">B</span><span class="otext">La détention criminelle et la confiscation</span></label>
+          <input class="opt-input ok" type="radio" name="q16" id="q16C" value="C">
+          <label class="opt" for="q16C"><span class="letter">C</span><span class="otext">L'emprisonnement, l'amende et l'interdiction à temps de certains droits civiques, civils ou de famille</span></label>
+          <input class="opt-input" type="radio" name="q16" id="q16D" value="D">
+          <label class="opt" for="q16D"><span class="letter">D</span><span class="otext">La réclusion criminelle à temps et l'amende</span></label>
+        </div>
+      </article>
+      <article class="card" id="c17">
+        <div class="qhead"><span class="num">17</span><h2>Le vol est défini par le Code pénal comme :</h2></div>
+        <div class="opts">
+          <input class="opt-input ok" type="radio" name="q17" id="q17A" value="A">
+          <label class="opt" for="q17A"><span class="letter">A</span><span class="otext">la soustraction frauduleuse de la chose d'autrui</span></label>
+          <input class="opt-input" type="radio" name="q17" id="q17B" value="B">
+          <label class="opt" for="q17B"><span class="letter">B</span><span class="otext">l'appropriation d'un bien sans propriétaire</span></label>
+          <input class="opt-input" type="radio" name="q17" id="q17C" value="C">
+          <label class="opt" for="q17C"><span class="letter">C</span><span class="otext">la détention d'un objet provenant d'un crime</span></label>
+          <input class="opt-input" type="radio" name="q17" id="q17D" value="D">
+          <label class="opt" for="q17D"><span class="letter">D</span><span class="otext">l'usage indu d'un bien prêté</span></label>
+        </div>
+      </article>
+      <article class="card" id="c18">
+        <div class="qhead"><span class="num">18</span><h2>Le vol simple est puni de :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q18" id="q18A" value="A">
+          <label class="opt" for="q18A"><span class="letter">A</span><span class="otext">3 à 10 ans d'emprisonnement et de 1 000 000 à 5 000 000 de francs guinéens d'amende</span></label>
+          <input class="opt-input" type="radio" name="q18" id="q18B" value="B">
+          <label class="opt" for="q18B"><span class="letter">B</span><span class="otext">5 à 10 ans d'emprisonnement sans amende</span></label>
+          <input class="opt-input ok" type="radio" name="q18" id="q18C" value="C">
+          <label class="opt" for="q18C"><span class="letter">C</span><span class="otext">1 à 5 ans d'emprisonnement et de 500 000 à 2 000 000 de francs guinéens d'amende</span></label>
+          <input class="opt-input" type="radio" name="q18" id="q18D" value="D">
+          <label class="opt" for="q18D"><span class="letter">D</span><span class="otext">6 mois à 2 ans d'emprisonnement et de 100 000 à 500 000 de francs guinéens d'amende</span></label>
+        </div>
+      </article>
+      <article class="card" id="c19">
+        <div class="qhead"><span class="num">19</span><h2>Le vol est puni de 3 à 10 ans d'emprisonnement lorsqu'il est commis avec :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q19" id="q19A" value="A">
+          <label class="opt" for="q19A"><span class="letter">A</span><span class="otext">l'accord préalable du procureur</span></label>
+          <input class="opt-input ok" type="radio" name="q19" id="q19B" value="B">
+          <label class="opt" for="q19B"><span class="letter">B</span><span class="otext">au moins deux des huit circonstances aggravantes limitativement énumérées</span></label>
+          <input class="opt-input" type="radio" name="q19" id="q19C" value="C">
+          <label class="opt" for="q19C"><span class="letter">C</span><span class="otext">une seule circonstance aggravante, quelle qu'elle soit</span></label>
+          <input class="opt-input" type="radio" name="q19" id="q19D" value="D">
+          <label class="opt" for="q19D"><span class="letter">D</span><span class="otext">au moins trois circonstances aggravantes</span></label>
+        </div>
+      </article>
+      <article class="card" id="c20">
+        <div class="qhead"><span class="num">20</span><h2>L'outrage réprimé par l'article 658 vise :</h2></div>
+        <div class="opts">
+          <input class="opt-input" type="radio" name="q20" id="q20A" value="A">
+          <label class="opt" for="q20A"><span class="letter">A</span><span class="otext">les seules violences physiques contre un agent</span></label>
+          <input class="opt-input" type="radio" name="q20" id="q20B" value="B">
+          <label class="opt" for="q20B"><span class="letter">B</span><span class="otext">les critiques formulées dans la presse contre une décision de justice</span></label>
+          <input class="opt-input" type="radio" name="q20" id="q20C" value="C">
+          <label class="opt" for="q20C"><span class="letter">C</span><span class="otext">les propos tenus en réunion publique contre un particulier</span></label>
+          <input class="opt-input ok" type="radio" name="q20" id="q20D" value="D">
+          <label class="opt" for="q20D"><span class="letter">D</span><span class="otext">les paroles, gestes ou menaces, écrits ou images non rendus publics adressés à une personne chargée d'une mission de service public, de nature à porter atteinte à sa dignité</span></label>
+        </div>
+      </article>
+    </form>
+
+    <section class="endzone">
+      <p id="progress">0 / 20 questions répondues</p>
+      <button type="button" id="seeResult" disabled>Voir mon résultat</button>
+      <p class="hint" id="hint">Répondez à toutes les questions pour accéder au résultat.</p>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-card">
+        <p class="r-kicker">Résultat du quiz</p>
+        <h2 id="rName">—</h2>
+        <p class="r-date" id="rDate">—</p>
+        <p class="r-note" id="rNote">0 / 20</p>
+        <p class="r-appr" id="rAppr">—</p>
+        <p class="r-line" id="rLine">—</p>
+      </div>
+      <div class="r-table-wrap">
+        <h3>Détail des réponses</h3>
+        <table>
+          <thead><tr><th>N°</th><th>Votre réponse</th><th>Bonne réponse</th><th>Résultat</th><th>Fondement</th></tr></thead>
+          <tbody id="rRows"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="printBtn">Télécharger en PDF</button>
+        <button type="button" id="againBtn" class="ghost">Recommencer</button>
+      </div>
+      <p class="print-hint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
+    </section>
+
+    <section class="corr" id="corr" hidden>
+      <h3>Corrigé</h3>
+      <table>
+        <thead><tr><th>N°</th><th>Réponse</th><th>Fondement</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="c">A</td><td>Article 3</td></tr>
+          <tr><td>2</td><td class="c">B</td><td>Article 5</td></tr>
+          <tr><td>3</td><td class="c">C</td><td>Article 6</td></tr>
+          <tr><td>4</td><td class="c">D</td><td>Article 9</td></tr>
+          <tr><td>5</td><td class="c">B</td><td>Article 14</td></tr>
+          <tr><td>6</td><td class="c">C</td><td>Article 15</td></tr>
+          <tr><td>7</td><td class="c">D</td><td>Article 16</td></tr>
+          <tr><td>8</td><td class="c">A</td><td>Article 18</td></tr>
+          <tr><td>9</td><td class="c">C</td><td>Article 18</td></tr>
+          <tr><td>10</td><td class="c">D</td><td>Article 19</td></tr>
+          <tr><td>11</td><td class="c">A</td><td>Article 21</td></tr>
+          <tr><td>12</td><td class="c">B</td><td>Article 22</td></tr>
+          <tr><td>13</td><td class="c">D</td><td>Article 24</td></tr>
+          <tr><td>14</td><td class="c">A</td><td>Articles 27 et 28</td></tr>
+          <tr><td>15</td><td class="c">B</td><td>Article 31</td></tr>
+          <tr><td>16</td><td class="c">C</td><td>Article 33</td></tr>
+          <tr><td>17</td><td class="c">A</td><td>Article 373</td></tr>
+          <tr><td>18</td><td class="c">C</td><td>Article 373</td></tr>
+          <tr><td>19</td><td class="c">B</td><td>Article 374</td></tr>
+          <tr><td>20</td><td class="c">D</td><td>Article 658</td></tr>
+        </tbody>
+      </table>
+      <div>
+          <details><summary>Question 1 — réponse A</summary><p>L'article 3 pose le principe d'interprétation stricte : le juge ne peut étendre la loi pénale à des situations qu'elle ne vise pas expressément.</p><p class="ref">Article 3</p></details>
+          <details><summary>Question 2 — réponse B</summary><p>L'article 5 dispose que nul ne peut être puni pour un crime ou un délit dont les éléments ne sont pas définis par la loi, ni d'une peine qui n'est pas prévue par la loi. C'est le principe de légalité.</p><p class="ref">Article 5</p></details>
+          <details><summary>Question 3 — réponse C</summary><p>L'article 6 pose que seuls sont punissables les faits constitutifs d'une infraction à la date où ils ont été commis, mais que les dispositions nouvelles moins sévères s'appliquent aux infractions antérieures n'ayant pas fait l'objet d'une condamnation passée en force de chose jugée.</p><p class="ref">Article 6</p></details>
+          <details><summary>Question 4 — réponse D</summary><p>L'article 9 inclut dans le territoire national les eaux territoriales, l'espace aérien, ainsi que les navires et aéronefs immatriculés en République de Guinée, quels que soient les lieux où ils se trouvent.</p><p class="ref">Article 9</p></details>
+          <details><summary>Question 5 — réponse B</summary><p>L'article 14 rappelle que nul n'est responsable pénalement que de son propre fait, et que n'est pas pénalement responsable la personne qui accomplit un acte commandé par l'autorité légitime, sauf si cet acte est manifestement illégal.</p><p class="ref">Article 14</p></details>
+          <details><summary>Question 6 — réponse C</summary><p>L'article 15 pose qu'il n'y a point de crime ou de délit sans intention de le commettre, mais prévoit, lorsque la loi le prévoit, le délit en cas de mise en danger délibérée ou de faute d'imprudence, de négligence ou de manquement à une obligation de prudence, s'il est établi que l'auteur n'a pas accompli les diligences normales compte tenu de ses missions, fonctions, compétences et moyens.</p><p class="ref">Article 15</p></details>
+          <details><summary>Question 7 — réponse D</summary><p>L'article 16 rend les personnes morales, à l'exclusion de l'État, responsables des infractions commises pour leur compte par leurs organes ou représentants. Cette responsabilité n'exclut pas celle des personnes physiques, auteurs ou complices.</p><p class="ref">Article 16</p></details>
+          <details><summary>Question 8 — réponse A</summary><p>L'article 18 définit la tentative comme un commencement d'exécution traduisant la résolution de l'auteur de commettre l'infraction, même si une cause étrangère en empêche la réalisation.</p><p class="ref">Article 18</p></details>
+          <details><summary>Question 9 — réponse C</summary><p>L'article 18 prévoit que la peine applicable à la tentative est réduite d'un degré pour les crimes, tandis qu'en matière correctionnelle le maximum de la peine est abaissé d'un quart.</p><p class="ref">Article 18</p></details>
+          <details><summary>Question 10 — réponse D</summary><p>L'article 19 définit la complicité comme la participation, en pleine connaissance de cause, à un crime ou à un délit dont un autre est l'auteur principal, et précise que les complices sont punis des mêmes peines que les auteurs principaux.</p><p class="ref">Article 19</p></details>
+          <details><summary>Question 11 — réponse A</summary><p>L'article 21 énumère les causes d'irresponsabilité : l'état de démence au moment de l'action, la contrainte par une force à laquelle le prévenu n'a pu résister, le commandement de la loi ou l'ordre de l'autorité légitime sauf s'il est manifestement illégal, et la légitime défense de soi-même ou d'autrui.</p><p class="ref">Article 21</p></details>
+          <details><summary>Question 12 — réponse B</summary><p>L'article 22 présume la légitime défense pour repousser de nuit l'entrée par effraction, violence ou ruse dans un lieu habité, et pour se défendre contre les auteurs de vol ou de pillage exécutés avec violence.</p><p class="ref">Article 22</p></details>
+          <details><summary>Question 13 — réponse D</summary><p>L'article 24 dispose que les faits commis par un mineur de moins de 13 ans ne sont susceptibles ni de qualification ni de poursuites pénales : ils ne peuvent faire l'objet que de mesures de protection, d'assistance, de surveillance et d'éducation.</p><p class="ref">Article 24</p></details>
+          <details><summary>Question 14 — réponse A</summary><p>L'article 27 énumère les peines afflictives et infamantes : la réclusion criminelle à perpétuité, la réclusion criminelle à temps et la détention criminelle. L'article 28 précise que la dégradation civique est la peine simplement infamante.</p><p class="ref">Articles 27 et 28</p></details>
+          <details><summary>Question 15 — réponse B</summary><p>L'article 31 fixe la réclusion criminelle à temps entre 5 et 30 ans. La détention criminelle, elle, est prononcée pour 5 ans au moins et 20 ans au plus (article 32).</p><p class="ref">Article 31</p></details>
+          <details><summary>Question 16 — réponse C</summary><p>L'article 33 énumère les peines correctionnelles : l'emprisonnement, l'amende et l'interdiction à temps de l'exercice de certains droits civiques, civils ou de famille. Le Code institue par ailleurs des peines de substitution à l'emprisonnement.</p><p class="ref">Article 33</p></details>
+          <details><summary>Question 17 — réponse A</summary><p>L'article 373 définit le vol comme la soustraction frauduleuse de la chose d'autrui. La soustraction frauduleuse d'eau ou d'énergie au préjudice d'autrui est assimilée au vol.</p><p class="ref">Article 373</p></details>
+          <details><summary>Question 18 — réponse C</summary><p>L'article 373 punit le vol d'un emprisonnement de 1 à 5 ans et d'une amende de 500 000 à 2 000 000 de francs guinéens.</p><p class="ref">Article 373</p></details>
+          <details><summary>Question 19 — réponse B</summary><p>L'article 374 punit de 3 à 10 ans d'emprisonnement et de 1 000 000 à 5 000 000 de francs guinéens d'amende le vol ou la tentative de vol commis avec au moins deux des huit circonstances suivantes : nuit, réunion ou bande organisée, effraction intérieure et extérieure, escalade, fausses clefs, violence, automobile, faux titre.</p><p class="ref">Article 374</p></details>
+          <details><summary>Question 20 — réponse D</summary><p>L'article 658 définit l'outrage comme les paroles, gestes ou menaces, les écrits ou images de toute nature non rendus publics, ou l'envoi d'objets adressés à une personne chargée d'une mission de service public dans l'exercice de sa mission, et de nature à porter atteinte à sa dignité ou au respect dû à sa fonction. La peine est de 16 jours à 6 mois et de 500 000 à 1 000 000 de francs guinéens, ou l'une de ces deux peines seulement.</p><p class="ref">Article 658</p></details>
+      </div>
+    </section>
+  </div>
+  <footer>Source : Nouveau Code pénal de la République de Guinée, février 2016. Support de formation interne, ne remplace pas le texte officiel.</footer>
+</main>
+
+<script>
+(function(){
+  var ACCESS = { code: "Admin", password: "Loup2027" };
+  var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
+  var LETTERS = ["A","B","C","D"];
+  var TOTAL = ANSWERS.length;
+  var REFS = ["Article 3","Article 5","Article 6","Article 9","Article 14","Article 15","Article 16","Article 18","Article 18","Article 19","Article 21","Article 22","Article 24","Articles 27 et 28","Article 31","Article 33","Article 373","Article 373","Article 374","Article 658"];
+  var student = "";
+  var done = false;
+
+  var gate = document.getElementById('gate');
+  var app = document.getElementById('app');
+  var gateForm = document.getElementById('gateForm');
+  var gateErr = document.getElementById('gateErr');
+  var quiz = document.getElementById('quiz');
+  var progress = document.getElementById('progress');
+  var seeResult = document.getElementById('seeResult');
+  var hint = document.getElementById('hint');
+  var result = document.getElementById('result');
+  var corr = document.getElementById('corr');
+
+  function answered(){ return quiz.querySelectorAll('input[type=radio]:checked').length; }
+  function refresh(){
+    var n = answered();
+    progress.textContent = n + ' / ' + TOTAL + ' questions répondues';
+    seeResult.disabled = n < TOTAL || done;
+    hint.textContent = n < TOTAL
+      ? 'Répondez à toutes les questions pour accéder au résultat.'
+      : 'Vous pouvez maintenant ouvrir votre résultat.';
+  }
+
+  gateForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var code = document.getElementById('code').value.trim();
+    var pass = document.getElementById('pass').value;
+    if(name.length < 2){ gateErr.textContent = 'Indiquez votre nom et prénom.'; return; }
+    if(code.toUpperCase() !== ACCESS.code.toUpperCase() || pass !== ACCESS.password){
+      gateErr.textContent = 'Code ou mot de passe incorrect.';
+      return;
+    }
+    student = name;
+    document.getElementById('who').textContent = name;
+    gate.hidden = true;
+    app.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  quiz.addEventListener('change', refresh);
+
+  seeResult.addEventListener('click', function(){
+    if(answered() < TOTAL || done){ return; }
+    var score = 0, rows = '';
+    for(var i = 0; i < TOTAL; i++){
+      var n = i + 1;
+      var picked = quiz.querySelector('input[name="q' + n + '"]:checked');
+      var given = picked ? picked.value : '—';
+      var correct = LETTERS[ANSWERS[i]];
+      var ok = given === correct;
+      if(ok){ score++; }
+      rows += '<tr><td>' + n + '</td><td>' + given + '</td><td class="c">' + correct +
+        '</td><td class="' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Juste' : 'Faux') +
+        '</td><td>' + REFS[i] + '</td></tr>';
+    }
+    var pct = Math.round(score / TOTAL * 100);
+    var appr = pct >= 90 ? 'TRÈS BIEN' : pct >= 75 ? 'BIEN' : pct >= 60 ? 'ASSEZ BIEN' : pct >= 50 ? 'PASSABLE' : 'INSUFFISANT';
+    var when = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('rName').textContent = student;
+    document.getElementById('rDate').textContent = when;
+    document.getElementById('rNote').textContent = score + ' / ' + TOTAL;
+    document.getElementById('rAppr').textContent = appr;
+    document.getElementById('rLine').textContent = score + (score > 1 ? ' bonnes réponses sur ' : ' bonne réponse sur ') + TOTAL + ' — ' + pct + ' %';
+    document.getElementById('rRows').innerHTML = rows;
+    done = true;
+    result.hidden = false;
+    corr.hidden = false;
+    refresh();
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    var inputs = quiz.querySelectorAll('input[type=radio]');
+    for(var i = 0; i < inputs.length; i++){ inputs[i].checked = false; }
+    done = false;
+    result.hidden = true;
+    corr.hidden = true;
+    refresh();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
