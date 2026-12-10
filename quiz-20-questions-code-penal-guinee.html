@@ -90,20 +90,21 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 .quit{display:inline-block;margin-top:14px;padding:8px 15px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font-size:13px;text-decoration:none;font-weight:600}
 .quit:hover{background:rgba(255,255,255,.12)}
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 
 <section class="gate" id="gate">
   <div class="gate-card">
-    <p class="kicker">Formation interne · ENPPC</p>
-    <h1>Accès au quiz</h1>
-    <p class="sub">Droit pénal guinéen — 20 questions</p>
+    <p class="kicker" data-i18n="brand">Formation interne · ENPPC</p>
+    <h1 data-i18n="qz.gate.title">Accès au quiz</h1>
+    <p class="sub" data-i18n="qz.sub.penal">—</p>
     <form id="gateForm" novalidate>
-      <label>Nom et prénom<input id="name" name="name" autocomplete="name" placeholder="Ex. Mamadou Diallo" required></label>
-      <label>Utilisateur<input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
-      <label>Mot de passe<input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
+      <label><span data-i18n="qz.name">Nom et prénom</span><input id="name" name="name" autocomplete="name" data-i18n-ph="qz.nameph" placeholder="Ex. Mamadou Diallo" required></label>
+      <label><span data-i18n="qz.user">Utilisateur</span><input id="code" name="code" autocomplete="username" value="Agent" placeholder="Agent" required></label>
+      <label><span data-i18n="qz.pass">Mot de passe</span><input id="pass" name="pass" type="password" autocomplete="current-password" value="Penal2026" placeholder="Penal2026" required></label>
       <p class="err" id="gateErr" role="alert"></p>
-      <button type="submit">Entrer</button>
+      <button type="submit" data-i18n="qz.enter">Entrer</button>
     </form>
   </div>
 </section>
@@ -113,15 +114,15 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 <main id="app" hidden>
   <header>
     <div class="inner">
-      <p class="kicker">Formation interne · ENPPC</p>
-      <h1>Quiz de droit pénal guinéen</h1>
+      <p class="kicker" data-i18n="brand">Formation interne · ENPPC</p>
+      <h1 data-i18n="qz.title.penal">—</h1>
       <p id="who">—</p>
-      <div class="meta"><span>20 questions</span><span>QCM à 4 choix</span><span>Note sur 20</span></div>
-      <a class="quit" href="index.html">Quitter le quiz</a>
+      <div class="meta"><span data-i18n="qz.m1">20 questions</span><span data-i18n="qz.m2">QCM à 4 choix</span><span data-i18n="qz.m3">Note sur 20</span></div>
+      <a class="quit" href="index.html" data-i18n="qz.quit">Quitter le quiz</a>
     </div>
   </header>
   <div class="wrap">
-    <p class="intro">Une seule réponse exacte par question. Le résultat s'ouvre à la fin, après la vingtième question, et peut être téléchargé en PDF avec votre nom.</p>
+    <p class="intro" data-i18n="qz.intro">Une seule réponse exacte par question. Le résultat s'ouvre à la fin, après la vingtième question, et peut être téléchargé en PDF avec votre nom.</p>
     <form id="quiz">
       
       <article class="card" id="c1">
@@ -388,13 +389,13 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
 
     <section class="endzone">
       <p id="progress">0 / 20 questions répondues</p>
-      <button type="button" id="seeResult" disabled>Voir mon résultat</button>
-      <p class="hint" id="hint">Répondez à toutes les questions pour accéder au résultat.</p>
+      <button type="button" id="seeResult" disabled data-i18n="qz.see">Voir mon résultat</button>
+      <p class="hint" id="hint" data-i18n="qz.hint.todo">Répondez à toutes les questions pour accéder au résultat.</p>
     </section>
 
     <section class="result" id="result" hidden>
       <div class="result-card">
-        <p class="r-kicker">Résultat du quiz</p>
+        <p class="r-kicker" data-i18n="qz.rk">Résultat du quiz</p>
         <h2 id="rName">—</h2>
         <p class="r-date" id="rDate">—</p>
         <p class="r-note" id="rNote">0 / 20</p>
@@ -402,24 +403,24 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
         <p class="r-line" id="rLine">—</p>
       </div>
       <div class="r-table-wrap">
-        <h3>Détail des réponses</h3>
+        <h3 data-i18n="qz.detail">Détail des réponses</h3>
         <table>
-          <thead><tr><th>N°</th><th>Votre réponse</th><th>Bonne réponse</th><th>Résultat</th><th>Fondement</th></tr></thead>
+          <thead><tr><th data-i18n="qz.th.n">N°</th><th data-i18n="qz.th.ans">Votre réponse</th><th data-i18n="qz.th.correct">Bonne réponse</th><th data-i18n="qz.th.res">Résultat</th><th data-i18n="qz.th.ref">Fondement</th></tr></thead>
           <tbody id="rRows"></tbody>
         </table>
       </div>
       <div class="actions">
-        <button type="button" id="printBtn">Télécharger en PDF</button>
-        <button type="button" id="sendBtn" class="ghost">Envoyer au formateur</button>
-        <button type="button" id="againBtn" class="ghost">Recommencer</button>
+        <button type="button" id="printBtn" data-i18n="qz.pdf">Télécharger en PDF</button>
+        <button type="button" id="sendBtn" class="ghost" data-i18n="qz.send">Envoyer au formateur</button>
+        <button type="button" id="againBtn" class="ghost" data-i18n="qz.again">Recommencer</button>
       </div>
-      <p class="print-hint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
+      <p class="print-hint" data-i18n="qz.printHint">Dans la fenêtre d impression, choisissez « Enregistrer au format PDF ».</p>
     </section>
 
     <section class="corr" id="corr" hidden>
-      <h3>Corrigé</h3>
+      <h3 data-i18n="qz.corr">Corrigé</h3>
       <table>
-        <thead><tr><th>N°</th><th>Réponse</th><th>Fondement</th></tr></thead>
+        <thead><tr><th data-i18n="qz.th.n">N°</th><th data-i18n="qz.th.answer">Réponse</th><th data-i18n="qz.th.ref">Fondement</th></tr></thead>
         <tbody>
           <tr><td>1</td><td class="c">A</td><td>Article 3</td></tr>
           <tr><td>2</td><td class="c">B</td><td>Article 5</td></tr>
@@ -467,13 +468,32 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       </div>
     </section>
   </div>
-  <footer>Source : Nouveau Code pénal de la République de Guinée, février 2016. Support de formation interne, ne remplace pas le texte officiel.</footer>
+  <footer data-i18n="qz.footer.penal">—</footer>
 </main>
 
 <script>
 (function(){
+  var LANG = window.ENPPC_LANG || 'fr';
+  if(LANG === 'fr') return;
+  var QI = {"en":[{"n":1,"q":"Under Article 3 of the Criminal Code, criminal law is:","o":["subject to strict interpretation;","subject to extensive interpretation;","left to the judge’s discretion;","applicable by analogy to similar cases"]},{"n":2,"q":"Which principle is laid down in Article 5 of the Criminal Code?","o":["the territoriality of criminal law;","the principle of legality of offences and penalties;","the personal nature of criminal liability;","the non-retroactivity of criminal law"]},{"n":3,"q":"A new, more lenient law enters into force after the acts were committed but before any final conviction. It:","o":["applies only if the defendant requests it;","applies only to petty offences;","applies to offences committed before it entered into force;","never applies to acts committed before it entered into force"]},{"n":4,"q":"Guinean criminal law applies, in particular:","o":["only to acts committed in government offices;","to foreign ships on the high seas, without any condition;","only to acts committed on the mainland territory;","to ships and aircraft registered in Guinea, wherever they may be"]},{"n":5,"q":"A public official carries out an act ordered by the lawful authority. The official’s criminal liability:","o":["arises only in criminal matters;","does not arise, unless the act is manifestly unlawful;","always arises, since an order never exempts the person from liability;","arises only if the order is in writing"]},{"n":6,"q":"The offence of imprudence or negligence is established:","o":["only where there was an intention to cause harm;","only if the victim files a complaint;","where the law so provides and the person failed to exercise the normal degree of care;","as soon as damage is caused, even in the absence of fault"]},{"n":7,"q":"Legal persons are criminally liable:","o":["for all offences, including those committed by the State;","only for petty offences;","never, since criminal liability is reserved for natural persons;","for offences committed on their behalf by their organs or representatives, excluding the State"]},{"n":8,"q":"An attempt to commit an offence consists of:","o":["a commencement of execution demonstrating the resolve to commit the offence, even if an external cause prevents its completion;","the mere, unexpressed intention to commit the offence;","preparatory acts without any commencement of execution;","the complete commission of the offence"]},{"n":9,"q":"For a correctional offence, the penalty applicable to an attempt is:","o":["the same as that for the completed offence;","doubled;","reduced by no more than one quarter;","reduced by one degree"]},{"n":10,"q":"An accomplice to a crime or misdemeanour is punished by:","o":["half the penalties imposed on the principal offender;","a fine only;","only if the person instigated the offence;","the same penalties as those imposed on the principal offender"]},{"n":11,"q":"Which of the following grounds excludes criminal liability?","o":["the defendant’s state of insanity at the time of the act;","voluntary consumption of alcohol before the acts;","the defendant’s status as a repeat offender;","the victim’s failure to file a complaint"]},{"n":12,"q":"A person is presumed to have acted in self-defence if they commit the act:","o":["to prevent a public meeting;","to repel, at night, entry by breaking, violence or trickery into an inhabited place;","to protect a low-value movable asset in broad daylight;","to respond to a mere insult"]},{"n":13,"q":"Acts committed by a minor under the age of 13:","o":["are punished in the same way as adults;","result only in a reprimand by the prosecutor;","are tried by the criminal court;","cannot be classified as criminal offences or prosecuted"]},{"n":14,"q":"Which are the afflictive and infamous penalties?","o":["life imprisonment, fixed-term criminal imprisonment and criminal detention;","imprisonment and a fine;","civic degradation and a fine;","a suspended sentence and probation"]},{"n":15,"q":"Fixed-term criminal imprisonment is imposed:","o":["for a minimum of 5 years and a maximum of 20 years;","for a minimum of 5 years and a maximum of 30 years;","for a minimum of 1 year and a maximum of 10 years;","for a minimum of 10 years and a maximum of 20 years"]},{"n":16,"q":"Which are correctional penalties?","o":["civic degradation and community service;","criminal detention and confiscation;","imprisonment, a fine and temporary disqualification from certain civic, civil or family rights;","fixed-term criminal imprisonment and a fine"]},{"n":17,"q":"The Criminal Code defines theft as:","o":["the fraudulent taking of another person’s property;","the appropriation of property belonging to no one;","possession of an object originating from a crime;","the unauthorised use of a borrowed asset"]},{"n":18,"q":"Simple theft is punishable by:","o":["3 to 10 years’ imprisonment and a fine of 1,000,000 to 5,000,000 Guinean francs;","5 to 10 years’ imprisonment without a fine;","1 to 5 years’ imprisonment and a fine of 500,000 to 2,000,000 Guinean francs;","6 months to 2 years’ imprisonment and a fine of 100,000 to 500,000 Guinean francs"]},{"n":19,"q":"Theft is punishable by 3 to 10 years’ imprisonment when committed with:","o":["the prosecutor’s prior consent;","at least two of the eight aggravating circumstances exhaustively listed;","any single aggravating circumstance;","at least three aggravating circumstances"]},{"n":20,"q":"The offence of contempt punishable under Article 658 covers:","o":["physical violence against an official only;","criticism published in the press of a judicial decision;","statements made at a public meeting against a private individual;","words, gestures or threats, writings or images not made public, addressed to a person entrusted with a public service mission and liable to impair that person’s dignity"]}],"ru":[{"n":1,"q":"Согласно статье 3 Уголовного кодекса уголовный закон:","o":["подлежит строгому толкованию","подлежит расширительному толкованию","определяется по усмотрению судьи","применяется по аналогии к смежным случаям"]},{"n":2,"q":"Какой принцип закреплен в статье 5 Уголовного кодекса?","o":["принцип территориальности уголовного закона","принцип законности преступлений и наказаний","принцип личного характера уголовной ответственности","принцип неприменения уголовного закона к деяниям, совершенным до его вступления в силу"]},{"n":3,"q":"Новый, менее строгий закон вступает в силу после совершения деяний, но до вступления в законную силу окончательного обвинительного приговора. Он:","o":["применяется только по ходатайству подсудимого","применяется только к уголовным нарушениям","применяется к правонарушениям, совершенным до его вступления в силу","никогда не применяется к ранее совершенным деяниям"]},{"n":4,"q":"Уголовный закон Гвинеи применяется, в частности:","o":["только к деяниям, совершенным в помещениях органов государственного управления","к иностранным судам в открытом море без каких-либо условий","только к деяниям, совершенным на территории метрополии","к судам и воздушным судам, зарегистрированным в Гвинее, независимо от места их нахождения"]},{"n":5,"q":"Лицо исполняет действие, предписанное законной властью. Его уголовная ответственность:","o":["наступает только по делам о тяжких преступлениях","не наступает, если только деяние не является явно незаконным","наступает всегда, поскольку исполнение приказа никогда не освобождает от ответственности","наступает только в случае, если приказ был отдан в письменной форме"]},{"n":6,"q":"Уголовное правонарушение, совершенное по неосторожности или вследствие небрежности, имеет место:","o":["имеется только при наличии умысла причинить вред","имеется только в случае подачи потерпевшим жалобы","имеется, если это предусмотрено законом и виновное лицо не проявило обычной осмотрительности","имеется всякий раз, когда причинен ущерб, даже при отсутствии вины"]},{"n":7,"q":"Юридические лица несут уголовную ответственность:","o":["за все правонарушения, в том числе совершенные государством","только за уголовные нарушения","никогда, поскольку уголовная ответственность распространяется только на физических лиц","за правонарушения, совершенные от их имени их органами или представителями, за исключением государства"]},{"n":8,"q":"Покушение на уголовное правонарушение состоит в:","o":["начало исполнения, свидетельствующее о решимости совершить правонарушение, даже если внешняя причина помешала его завершению","одно лишь не выраженное вовне намерение совершить правонарушение","подготовительные действия без какого-либо начала исполнения","полное завершение правонарушения"]},{"n":9,"q":"В отношении уголовных проступков наказание за покушение:","o":["наказание за покушение такое же, как за оконченное правонарушение","наказание удваивается","наказание снижается не более чем на четверть","наказание уменьшается на одну ступень"]},{"n":10,"q":"Соучастник тяжкого преступления или уголовного проступка наказывается:","o":["половиной наказания, назначенного основному исполнителю","только штрафом","только в случае, если он является подстрекателем","теми же наказаниями, что и основной исполнитель"]},{"n":11,"q":"Какое из следующих обстоятельств исключает уголовную ответственность?","o":["состояние невменяемости обвиняемого в момент совершения деяния","добровольное употребление алкоголя до совершения деяния","рецидив преступлений у обвиняемого","отсутствие жалобы потерпевшего"]},{"n":12,"q":"Предполагается, что в состоянии необходимой обороны действует лицо, совершившее деяние:","o":["с целью воспрепятствовать проведению публичного собрания","для отражения ночного проникновения в обитаемое помещение путем взлома, насилия или обмана","для защиты малоценного движимого имущества в дневное время","в ответ на простое оскорбление"]},{"n":13,"q":"Деяния, совершенные несовершеннолетним, не достигшим 13 лет:","o":["наказываются так же, как деяния совершеннолетних","влекут лишь объявление прокурором замечания","рассматриваются судом по делам об уголовных проступках","не подлежат ни уголовно-правовой квалификации, ни уголовному преследованию"]},{"n":14,"q":"Какие наказания относятся к категории карательных и позорящих?","o":["пожизненное уголовное заключение, уголовное заключение на определенный срок и уголовное содержание под стражей","лишение свободы и штраф","лишение гражданских прав и штраф","отсрочка исполнения наказания и пробация"]},{"n":15,"q":"Уголовное заключение на определенный срок назначается:","o":["не менее 5 и не более 20 лет","не менее 5 и не более 30 лет","не менее 1 года и не более 10 лет","не менее 10 и не более 20 лет"]},{"n":16,"q":"Какие наказания относятся к категории наказаний за уголовные проступки?","o":["лишение гражданских прав и общественные работы","уголовное содержание под стражей и конфискация имущества","лишение свободы, штраф и временное лишение отдельных политических, гражданских или семейных прав","уголовное заключение на определенный срок и штраф"]},{"n":17,"q":"Уголовный кодекс определяет кражу как:","o":["умышленное противоправное изъятие чужой вещи","присвоение бесхозяйного имущества","хранение предмета, полученного в результате преступления","неправомерное использование вещи, переданной взаймы"]},{"n":18,"q":"За простую кражу предусмотрено:","o":["лишение свободы на срок от 3 до 10 лет и штраф в размере от 1 000 000 до 5 000 000 гвинейских франков","лишение свободы на срок от 5 до 10 лет без штрафа","лишение свободы на срок от 1 года до 5 лет и штраф в размере от 500 000 до 2 000 000 гвинейских франков","лишение свободы на срок от 6 месяцев до 2 лет и штраф в размере от 100 000 до 500 000 гвинейских франков"]},{"n":19,"q":"Кража наказывается лишением свободы на срок от 3 до 10 лет, если она совершена при наличии:","o":["предварительное согласие прокурора","наличие не менее двух из восьми исчерпывающе перечисленных отягчающих обстоятельств","наличие любого одного отягчающего обстоятельства","наличие не менее трех отягчающих обстоятельств"]},{"n":20,"q":"Какое деяние охватывается понятием «оскорбление», предусмотренным статьей 658?","o":["только физическое насилие в отношении должностного лица","критика, опубликованная в прессе в отношении судебного решения","высказывания против частного лица, сделанные на публичном собрании","слова, жесты или угрозы, а также не обнародованные тексты или изображения, адресованные лицу, наделенному функциями публичной службы, и способные нанести ущерб его достоинству"]}]};
+  var arr = QI[LANG] || [];
+  var cards = document.querySelectorAll('article.card');
+  for(var i=0;i<cards.length;i++){
+    var tr = arr[i]; if(!tr) continue;
+    var h2 = cards[i].querySelector('h2'); if(h2) h2.textContent = tr.q;
+    var os = cards[i].querySelectorAll('.otext');
+    for(var j=0;j<os.length && j<tr.o.length;j++) os[j].textContent = tr.o[j];
+  }
+})();
+</script>
+<script>
+(function(){
   // Par défaut : utilisateur Agent — mot de passe Loup2026
   var ACCESS = { code: "Agent", password: "Penal2026" };
+  var LANG = window.ENPPC_LANG || 'fr';
+  var LOCALE = LANG === 'en' ? 'en-GB' : (LANG === 'ru' ? 'ru-RU' : 'fr-FR');
+  var T = window.T || function(k){ return k; };
+  function Tp(k, v){ var s = T(k); for(var x in v){ if(v.hasOwnProperty(x)) s = s.split('{' + x + '}').join(v[x]); } return s; }
   var ANSWERS = [0,1,2,3,1,2,3,0,2,3,0,1,3,0,1,2,0,2,1,3];
   var LETTERS = ["A","B","C","D"];
   var TOTAL = ANSWERS.length;
@@ -496,11 +516,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
   function answered(){ return quiz.querySelectorAll('input[type=radio]:checked').length; }
   function refresh(){
     var n = answered();
-    progress.textContent = n + ' / ' + TOTAL + ' questions répondues';
+    progress.textContent = Tp('qz.progress', { n: n, t: TOTAL });
     seeResult.disabled = n < TOTAL || done;
-    hint.textContent = n < TOTAL
-      ? 'Répondez à toutes les questions pour accéder au résultat.'
-      : 'Vous pouvez maintenant ouvrir votre résultat.';
+    hint.textContent = n < TOTAL ? T('qz.hint.todo') : T('qz.hint.ok');
   }
 
   gateForm.addEventListener('submit', function(ev){
@@ -508,9 +526,9 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
     var name = document.getElementById('name').value.trim();
     var code = document.getElementById('code').value.trim();
     var pass = document.getElementById('pass').value;
-    if(name.length < 2){ gateErr.textContent = 'Indiquez votre nom et prénom.'; return; }
+    if(name.length < 2){ gateErr.textContent = T('qz.err.name'); return; }
     if(code.trim().toUpperCase() !== ACCESS.code.toUpperCase() || pass.trim().toUpperCase() !== ACCESS.password.toUpperCase()){
-      gateErr.textContent = 'Utilisateur ou mot de passe incorrect.';
+      gateErr.textContent = T('qz.err.cred');
       return;
     }
     student = name;
@@ -533,18 +551,18 @@ footer{max-width:760px;margin:26px auto 0;padding:0 20px 40px;font-size:12.5px;c
       var ok = given === correct;
       if(ok){ score++; }
       rows += '<tr><td>' + n + '</td><td>' + given + '</td><td class="c">' + correct +
-        '</td><td class="' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Juste' : 'Faux') +
+        '</td><td class="' + (ok ? 'good' : 'bad') + '">' + (ok ? T('qz.juste') : T('qz.faux')) +
         '</td><td>' + REFS[i] + '</td></tr>';
     }
     var pct = Math.round(score / TOTAL * 100);
-    var appr = pct >= 90 ? 'TRÈS BIEN' : pct >= 75 ? 'BIEN' : pct >= 60 ? 'ASSEZ BIEN' : pct >= 50 ? 'PASSABLE' : 'INSUFFISANT';
-    var when = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    var appr = pct >= 90 ? T('qz.appr.tb') : pct >= 75 ? T('qz.appr.b') : pct >= 60 ? T('qz.appr.ab') : pct >= 50 ? T('qz.appr.p') : T('qz.appr.i');
+    var when = new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
     lastScore = score; lastWhen = when; lastAppr = appr;
     document.getElementById('rName').textContent = student;
     document.getElementById('rDate').textContent = when;
     document.getElementById('rNote').textContent = score + ' / ' + TOTAL;
     document.getElementById('rAppr').textContent = appr;
-    document.getElementById('rLine').textContent = score + (score > 1 ? ' bonnes réponses sur ' : ' bonne réponse sur ') + TOTAL + ' — ' + pct + ' %';
+    document.getElementById('rLine').textContent = Tp('qz.line', { c: score, t: TOTAL, p: pct });
     document.getElementById('rRows').innerHTML = rows;
     done = true;
     result.hidden = false;
